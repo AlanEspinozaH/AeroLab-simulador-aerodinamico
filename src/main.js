@@ -41,7 +41,9 @@ function mode(){
 }
 el('kind').onchange=el('speed').onchange=el('reset').onclick=reset;
 el('speed').oninput=()=>{el('wind').textContent=el('speed').value+' m/s';};
-el('camera').onchange=()=>view.pose(el('camera').value);
+el('camera').onchange=()=>{view.pose(el('camera').value); if(el('camera').value==='section'){el('showField').checked=true;view.plane.visible=true;} el('showField').disabled=el('camera').value==='section';};
+el('showField').onchange=()=>{view.plane.visible=el('showField').checked;};
+el('showField').disabled=true;
 el('mode').onchange=mode;el('pause').onclick=()=>pause(!paused);
 el('step').onclick=()=>{tick();refresh();};
 document.addEventListener('visibilitychange',()=>{last=performance.now();debt=0;});

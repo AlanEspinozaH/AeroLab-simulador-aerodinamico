@@ -1,3 +1,27 @@
+# AeroLab UNI — revisión experimental de fuentes
+
+Esta copia amplía el ZIP original con cuatro geometrías: triángulo, cuña, NACA 0012 (cuerda ilustrativa de 5 m) y deportivo conceptual. Conserva los casos A/B/C y el motor físico original. La vista de corte es ortográfica; la orbital usa perspectiva, un plano semitransparente y un control de visibilidad. El deportivo usa una extrusión del perfil físico y ruedas/ventanas decorativas fuera de z=0. No representa un vehículo comercial exacto.
+
+## Ejecutar esta revisión (no contiene dist)
+
+Requiere Node.js 22.12+ de la serie 22, o Node 24, y acceso al registro npm para instalar dependencias.
+
+```bash
+npm ci
+npm test
+npm run dev
+```
+
+Después de verificar en el navegador, generar la compilación con `npm run build`. Desde la raíz del proyecto, ejecutar `python -m http.server 8000 --directory dist` (Ubuntu: `python3`) o `npm run preview`.
+
+## Estado de revisión
+
+Pruebas numéricas ejecutadas con Node 22.16.0: las seis originales y las cuatro nuevas pasan. Se comprobó sintaxis JS de `view.js` y `main.js`. No se pudo instalar Vite/Three.js desde la caché local ni abrir localhost en Chromium por restricciones del entorno; por ello esta copia no contiene una compilación nueva y sus cambios gráficos necesitan una prueba real en el equipo del grupo. Las mediciones y comprobaciones de navegador de `docs/validacion.md` pertenecen a la entrega original, no a esta revisión. Ver `docs/revision.md`.
+
+---
+
+## Documentación de la entrega original (referencia histórica)
+
 # AeroLab UNI
 Laboratorio de Computación Gráfica · PC4 · diciembre de 2026
 

@@ -10,6 +10,7 @@ void main(){
 const frag=`
 uniform sampler2D field;
 uniform int mode;
+uniform float opacity;
 varying vec2 fieldUV;
 void main(){
  vec4 d=texture2D(field,fieldUV);
@@ -18,46 +19,59 @@ void main(){
  vec3 c=t<.5?mix(low,mid,2.*t):mix(mid,high,2.*t-1.);
  if(mode==0)c=mix(vec3(.065,.13,.18),vec3(.72,.99,.94),d.b);
  if(mode==2)c=vec3(.09,.16,.21);
- if(d.a<.5)c=vec3(.76,.80,.83);
- gl_FragColor=vec4(c,1.);
+ if(d.a<.5){if(opacity<1.)discard; c=vec3(.76,.80,.83);}
+ gl_FragColor=vec4(c,opacity);
 }`;
 export class View {
   constructor(host) {
     this.host=host;
     this.renderer=new T.WebGLRenderer({antialias:true});
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     host.append(this.renderer.domElement);
     this.scene=new T.Scene();
     this.scene.background=new T.Color(0x142433);
-    this.camera=new T.OrthographicCamera();
+    this.sectionCamera=new T.OrthographicCamera(-8.65,8.65,4.65,-4.65,.1,100);
+    this.orbitCamera=new T.PerspectiveCamera(42,1,.1,100);
+    this.camera=this.sectionCamera;
     this.controls=new OrbitControls(this.camera,this.renderer.domElement);
     this.controls.minZoom=.5; this.controls.maxZoom=6;
     this.truck=new T.Group();this.scene.add(this.truck);
     this.scene.add(new T.AmbientLight(0xffffff,1.45));
     const light=new T.DirectionalLight(0xffffff,2.1);
     light.position.set(-4,10,7);this.scene.add(light);
-    const floor=new T.GridHelper(18,36,0x526b79,0x304351);
+    const floor=new T.GridHelper(16,32,0x526b79,0x304351);
+    floor.scale.z=2.8/16;
     floor.position.set(8,-.04,0);this.scene.add(floor);
     const frame=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(16,8,2.8)),new T.LineBasicMaterial({color:0x668698,transparent:true,opacity:.6}));
     frame.position.set(8,4,0);this.scene.add(frame);
     this.data=new Float32Array(NX*NY*4);
     this.texture=new T.DataTexture(this.data,NX,NY,T.RGBAFormat,T.FloatType);
-    this.material=new T.ShaderMaterial({uniforms:{field:{value:this.texture},mode:{value:1}},vertexShader:vert,fragmentShader:frag,side:T.DoubleSide});
+    this.material=new T.ShaderMaterial({uniforms:{field:{value:this.texture},mode:{value:1},opacity:{value:1}},vertexShader:vert,fragmentShader:frag,side:T.DoubleSide});
     this.plane=new T.Mesh(new T.PlaneGeometry(16,8),this.material);
     this.plane.position.set(8,4,0);this.scene.add(this.plane);
     new ResizeObserver(()=>this.resize()).observe(host);
     this.pose('section');
   }
   resize(){
-    const w=this.host.clientWidth,h=this.host.clientHeight;
+    const w=Math.max(1,this.host.clientWidth),h=Math.max(1,this.host.clientHeight);
     const half=Math.max(4.65,8.65*h/w);
-    Object.assign(this.camera,{left:-half*w/h,right:half*w/h,top:half,bottom:-half});
-    this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);
+    Object.assign(this.sectionCamera,{left:-half*w/h,right:half*w/h,top:half,bottom:-half});
+    this.orbitCamera.aspect=w/h;
+    this.sectionCamera.updateProjectionMatrix();this.orbitCamera.updateProjectionMatrix();this.renderer.setSize(w,h,false);
   }
   pose(mode){
+    const orbit=mode==='orbit';
+    this.camera=orbit?this.orbitCamera:this.sectionCamera;
+    this.controls.object=this.camera;
+    this.controls.enableRotate=orbit;
+    this.controls.minDistance=4;this.controls.maxDistance=60;
     this.controls.target.set(8,4,0);
-    this.camera.position.set(...(mode==='section'?[8,4,24]:[1,10,20]));
+    this.camera.position.set(...(orbit?[0,10,23]:[8,4,24]));
     this.camera.zoom=1;this.controls.update();this.resize();
-    this.truck.visible=mode==='orbit';
+    this.truck.visible=orbit;
+    this.material.uniforms.opacity.value=orbit ? .52 : 1;
+    this.material.transparent=orbit;this.material.depthWrite=!orbit;
+    this.material.needsUpdate=true;
   }
   model(t,kind){
     for(const obj of [...this.truck.children]){
@@ -71,8 +85,20 @@ export class View {
     t.shapes.forEach((poly,i)=>{
       const shape=new T.Shape(poly.map(([x,y])=>new T.Vector2(x,y)));
       const depth=1.7;
-      add(new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false}),vehicle?['#eef0ec','#434e55','#42638a','#285aa2','#ba996d','#a5c5d5'][i]:'#a6b7c3',0,0,-depth/2);
+      add(new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false}),vehicle?['#eef0ec','#434e55','#42638a','#285aa2','#ba996d','#a5c5d5'][i]:kind==='sports'?'#cb3346':'#a6b7c3',0,0,-depth/2);
     });
+    if(kind==='sports'){
+      for(const side of [-1,1]){
+        const z=side*.88;
+        const pane=new T.Shape([[5.68,1.21],[6.44,1.75],[7.58,1.75],[8.35,1.21]].map(([x,y])=>new T.Vector2(x,y)));
+        const win=add(new T.ShapeGeometry(pane),'#24394a',0,0,z);win.material.side=T.DoubleSide;
+        for(const x of [4.85,8.52]){
+          const wheel=add(new T.CylinderGeometry(.44,.44,.30,32),'#222931',x,.44,z);
+          wheel.rotation.x=Math.PI/2;
+          add(new T.CylinderGeometry(.24,.24,.04,24),'#acbac1',x,.44,z+side*.16).rotation.x=Math.PI/2;
+        }
+      }
+    }
     if(!vehicle)return;
     for(const side of [-1,1]){
       const z=side*.88;
