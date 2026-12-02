@@ -1,0 +1,12 @@
+
+> aerolab-uni@0.1.0 test
+> node test.js
+
+empty {"solid":0,"maxNormal":0,"maxV":0,"rmsDiv":0,"ms":6.7603691900000005,"steps":100,"time":1.625000000000003}
+circle {"solid":316,"maxNormal":0,"maxV":3.2931857109069824,"rmsDiv":0.015523985031982787,"ms":6.00682156,"steps":100,"time":0.8481545677385183}
+block {"solid":360,"maxNormal":0,"maxV":5.430986404418945,"rmsDiv":0.01805059654575511,"ms":6.072704649999999,"steps":100,"time":0.6986118982504086}
+A {"solid":528,"maxNormal":0,"maxV":3.9185500144958496,"rmsDiv":0.01919807160675937,"ms":5.87664493,"steps":100,"time":0.6759819337094181}
+B {"solid":1386,"maxNormal":0,"maxV":5.550136089324951,"rmsDiv":0.03220573546469095,"ms":5.45291765,"steps":100,"time":0.6213647269429207}
+C {"solid":1422,"maxNormal":0,"maxV":5.598692417144775,"rmsDiv":0.0321595674863425,"ms":5.45877853,"steps":100,"time":0.619597537922001}
+B/C t= 0.3000000000000002 RMS diferencia vectorial (m/s) 0.01910215465836282
+Puntos interiores, exteriores, voladizo y cuña: OK
