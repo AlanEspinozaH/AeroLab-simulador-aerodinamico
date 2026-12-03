@@ -200,3 +200,5 @@ for (const speed of [4,8]) {
   assert(metrics.divB<.1 && metrics.divC<.1);
   console.log(`Comparación B/C a ${speed} m/s`,JSON.stringify({time:run.time,steps:run.b.steps,...metrics}));
 }
+
+await import('./tests/flow-probe.test.js');
