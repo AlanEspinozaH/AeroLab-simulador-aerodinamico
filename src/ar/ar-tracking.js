@@ -1,8 +1,12 @@
-import {AxesHelper,BoxGeometry,DirectionalLight,HemisphereLight,Mesh,MeshStandardMaterial} from 'three';
-import {installCubeSelection} from './ar-selection.js';
+import {DirectionalLight,HemisphereLight} from 'three';
+import {loadCfdSceneContent} from '../cfd/cfd-scene-content.js';
+import {mountArPresentation} from './ar-presentation.js';
+import {installArSelection} from './ar-selection.js';
 import {MindARThree,trackingTensorFlow} from './vendor/mindar-image-three.prod.js';
 
-export function createMindARTracking({container,targetUrl,orient,signal,onTracking,onPick,onError}) {
+export function createMindARTracking({
+  container,targetUrl,caseUrl,controls,signal,onTracking,onReading,onCaseReady,onError,
+}) {
   signal.throwIfAborted();
   const mindar=new MindARThree({container,maxTrack:1,uiLoading:'no',uiScanning:'no',uiError:'no'});
   const {renderer,scene,camera}=mindar;
@@ -10,26 +14,17 @@ export function createMindARTracking({container,targetUrl,orient,signal,onTracki
   mindar.cssRenderer.domElement.remove();
   const canvas=renderer.domElement;
   canvas.className='ar-canvas';
+  canvas.setAttribute('aria-label','DrivAerML y plano científico anclados a la tarjeta');
   const anchor=mindar.addAnchor(0);
-  const cube=new Mesh(new BoxGeometry(.26,.26,.26),new MeshStandardMaterial({color:0x49d9cb,roughness:.65}));
-  cube.position.z=.15;
-  const axes=new AxesHelper(.36);
-  axes.visible=orient.checked;
-  anchor.group.add(cube,axes);
-  const light=new DirectionalLight(0xffead9,2);
+  const light=new DirectionalLight(0xedf6ff,2.5);
   light.position.set(-1,2,3);
-  scene.add(new HemisphereLight(0xddeaff,0x446579,1.45),light);
+  scene.add(new HemisphereLight(0xe6efff,0x526b83,1.9),light);
 
-  const selection=installCubeSelection(canvas,{camera,anchor,cube},point=>{
-    cube.material.color.set(point ? 0xffd373 : 0x49d9cb);
-    onPick(point);
-  },signal);
   anchor.onTargetFound=()=>onTracking(true);
   anchor.onTargetLost=()=>{
-    selection.clear();
+    selection?.clear();
     onTracking(false);
   };
-  orient.addEventListener('change',()=>{axes.visible=orient.checked;},{signal});
 
   const video=document.createElement('video');
   video.className='ar-video';
@@ -44,15 +39,38 @@ export function createMindARTracking({container,targetUrl,orient,signal,onTracki
   const observer=new ResizeObserver(resize);
   observer.observe(container);
   video.addEventListener('resize',resize,{signal});
-  let controller;
+  let controller, content, presentation, selection;
   signal.addEventListener('abort',()=>{
     renderer.setAnimationLoop(null);
     (controller??mindar.controller)?.stopProcessVideo();
     video.pause();
     video.srcObject=null;
     observer.disconnect();
-    selection.clear();
+    selection?.clear();
   },{once:true});
+
+  function bindControls() {
+    const {vehicle,field,opacity}=controls;
+    content.setVehicleVisible(vehicle.checked);
+    content.setFieldVisible(field.checked);
+    content.setOpacity(Number(opacity.value)/100);
+    const resetReading=()=>selection.clear(anchor.visible
+      ? content.available ? 'idle' : 'plane-unavailable'
+      : 'tracking-unavailable');
+    vehicle.addEventListener('change',()=>{
+      content.setVehicleVisible(vehicle.checked);
+      resetReading();
+    },{signal});
+    field.addEventListener('change',()=>{
+      content.setFieldVisible(field.checked);
+      resetReading();
+    },{signal});
+    opacity.addEventListener('input',()=>{
+      const available=content.available;
+      content.setOpacity(Number(opacity.value)/100);
+      if (content.available!==available) resetReading();
+    },{signal});
+  }
 
   return {
     async start(stream) {
@@ -60,6 +78,19 @@ export function createMindARTracking({container,targetUrl,orient,signal,onTracki
       await video.play();
       signal.throwIfAborted();
       if (!video.videoWidth || !video.videoHeight) throw new DOMException('Vídeo sin dimensiones','NotReadableError');
+      try {
+        content=await loadCfdSceneContent(caseUrl,{signal});
+      } catch (error) {
+        signal.throwIfAborted();
+        const failure=new Error(error.message,{cause:error});
+        failure.name='CfdCaseError';
+        throw failure;
+      }
+      signal.throwIfAborted();
+      presentation=mountArPresentation(content,anchor);
+      selection=installArSelection(canvas,container,{camera,anchor,content},onReading,signal);
+      bindControls();
+      onCaseReady(content.metadata);
       const response=await fetch(targetUrl,{signal});
       if (!response.ok) throw new Error(`No se pudo leer el target (${response.status})`);
       await mindar.startFromTargetBuffer(await response.arrayBuffer(),signal);
@@ -80,9 +111,8 @@ export function createMindARTracking({container,targetUrl,orient,signal,onTracki
       }
       renderer.setAnimationLoop(null);
       observer.disconnect();
-      cube.geometry.dispose();
-      cube.material.dispose();
-      axes.dispose();
+      content?.dispose();
+      presentation?.removeFromParent();
       scene.clear();
       renderer.dispose();
       renderer.forceContextLoss();

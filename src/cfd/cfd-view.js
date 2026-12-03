@@ -1,23 +1,18 @@
 import {
-  AmbientLight, Box3, Color, DataTexture, DirectionalLight, DoubleSide, GridHelper, Mesh, MeshBasicMaterial,
-  NearestFilter, OrthographicCamera, PerspectiveCamera, Plane, PlaneGeometry, Scene, SRGBColorSpace,
+  AmbientLight, Color, DirectionalLight, GridHelper, OrthographicCamera, PerspectiveCamera, Plane, Scene,
   Vector3, WebGLRenderer,
 } from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {ProbeGesture} from '../probe/probe-controller.js';
-import {cfdPointToScene} from '../probe/field-coordinates.js';
-import {raycastProbe} from '../probe/probe-raycast.js';
-import {ProbeGlyph} from '../probe/probe-view.js';
-import {fieldPixels} from './cfd-case.js';
 
 export class CfdView {
-  constructor(container,data,vehicle,onReading) {
-    const {provider,velocity,validity,metadata}=data;
-    const {grid,source}=provider.metadata;
+  constructor(container,content,onReading) {
+    const {provider,vehicle}=content;
+    const {grid}=provider.metadata;
     this.container=container;
     this.provider=provider;
     this.onReading=onReading;
-    this.vehicle=vehicle;
+    this.content=content;
     this.mode='orbit';
     this.scene=new Scene();
     this.scene.background=new Color('#101d2b');
@@ -35,22 +30,9 @@ export class CfdView {
     this.controls.maxPolarAngle=Math.PI*.5;
     this.controls.addEventListener('change',()=>this.render());
 
-    this.texture=new DataTexture(fieldPixels(velocity,validity,metadata.displayMaxSpeed),grid.columns,grid.rows);
-    this.texture.colorSpace=SRGBColorSpace;
-    this.texture.minFilter=this.texture.magFilter=NearestFilter;
-    this.texture.needsUpdate=true;
-    this.plane=new Mesh(
-      new PlaneGeometry(grid.width,grid.height),
-      new MeshBasicMaterial({map:this.texture,side:DoubleSide,transparent:true,depthWrite:false,opacity:.78}),
-    );
-    this.plane.position.copy(cfdPointToScene({
-      x:grid.xMin+grid.width/2,y:provider.metadata.coordinateSystem.planeOffset,z:grid.verticalMin+grid.height/2,
-    },provider.metadata));
-    this.glyph=new ProbeGlyph(this.plane,{lengthPerSpeed:.95/source.referenceSpeed,minLength:.24,maxLength:1.5});
-    this.glyph.group.position.z=.002;
     this.clip=new Plane(new Vector3(0,0,-1),0);
     this.vehicleMaterials=new Set();
-    vehicle.traverse(node=>{if (node.isMesh) this.vehicleMaterials.add(node.material);});
+    vehicle.traverse(node=>{if (node.isMesh) for (const material of [node.material].flat()) this.vehicleMaterials.add(material);});
     const ground=new GridHelper(grid.width,29,0x385466,0x223549);
     ground.position.set(grid.width/2,0,0);
     this.ground=ground;
@@ -58,7 +40,7 @@ export class CfdView {
     key.position.set(2,8,6);
     const fill=new DirectionalLight(0xa5c3ef,1.4);
     fill.position.set(10,3,-6);
-    this.scene.add(this.plane,vehicle,ground,new AmbientLight(0xd9ebff,1.3),key,fill);
+    this.scene.add(content.root,ground,new AmbientLight(0xd9ebff,1.3),key,fill);
     this.resizeObserver=new ResizeObserver(()=>this.resize());
     this.resizeObserver.observe(container);
     this.gesture=new ProbeGesture();
@@ -113,16 +95,21 @@ export class CfdView {
   }
 
   setOpacity(value) {
-    const previous=this.plane.material.opacity;
-    this.plane.material.opacity=value;
+    const previous=this.content.available;
+    this.content.setOpacity(value);
     if (!value) this.clear('plane-unavailable');
     else if (!previous) this.clear();
     else this.render();
   }
 
+  setVehicleVisible(visible) {
+    this.content.setVehicleVisible(visible);
+    this.clear();
+  }
+
   clear(status='idle') {
     this.gesture.reset();
-    this.glyph.update(null);
+    this.content.setReading(null);
     this.onReading(status,null);
     this.render();
   }
@@ -135,16 +122,11 @@ export class CfdView {
     canvas.addEventListener('pointermove',event=>this.gesture.move(event),true);
     canvas.addEventListener('pointerup',event=>{
       if (!this.gesture.end(event)) return;
-      const {grid}=this.provider.metadata;
-      const {status,x,vertical}=raycastProbe(event.clientX,event.clientY,canvas.getBoundingClientRect(),{
-        camera:this.camera,plane:this.plane,grid,
-        occluders:this.mode==='orbit' && this.vehicle.visible ? [this.vehicle] : [],
-      });
-      if (status!=='hit') return this.clear(status);
-      const reading=this.provider.query(x,vertical);
-      this.glyph.update(reading);
-      this.glyph.group.position.z=.003;
-      this.onReading(reading.status,reading);
+      const {status,reading}=this.content.pick(event.clientX,event.clientY,canvas.getBoundingClientRect(),this.camera,
+        {occlusion:this.mode==='orbit'});
+      if (!reading) return this.clear(status);
+      this.content.setReading(reading);
+      this.onReading(status,reading);
       this.render();
     },true);
     for (const event of ['lostpointercapture','pointercancel']) {
@@ -155,21 +137,9 @@ export class CfdView {
   dispose() {
     this.resizeObserver.disconnect();
     this.controls.dispose();
-    this.scene.traverse(object=>{
-      object.geometry?.dispose();
-      object.material?.dispose();
-    });
-    this.texture.dispose();
+    this.content.dispose();
+    this.ground.dispose();
     this.renderer.dispose();
-  }
-}
-
-export function checkVehicleBounds(vehicle,expected) {
-  const actual=new Box3().setFromObject(vehicle);
-  for (const key of ['min','max']) {
-    if (!Array.isArray(expected?.[key]) || expected[key].length!==3 ||
-        actual[key].toArray().some((value,i)=>!Number.isFinite(expected[key][i]) || Math.abs(value-expected[key][i])>.0001)) {
-      throw new RangeError('La geometría GLB no coincide con el marco físico del caso');
-    }
+    this.renderer.domElement.remove();
   }
 }

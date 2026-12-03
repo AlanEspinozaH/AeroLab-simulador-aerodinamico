@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
 import {DoubleSide,Mesh,MeshBasicMaterial,OrthographicCamera,PlaneGeometry} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {checkVehicleBounds} from '../src/cfd/cfd-view.js';
+import {checkVehicleBounds} from '../src/cfd/cfd-scene-content.js';
 import {decodeCase,decodeVelocity,fieldPixels,loadCfdCase} from '../src/cfd/cfd-case.js';
 import {cfdPointToScene,cellCenter} from '../src/probe/field-coordinates.js';
 import {raycastProbe} from '../src/probe/probe-raycast.js';

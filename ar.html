@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AeroLab UNI · Prueba AR</title>
+  <title>AeroLab UNI · AR Flow Probe</title>
   <link rel="stylesheet" href="./src/navigation.css">
 </head>
 <body>
@@ -12,32 +12,58 @@
   </header>
   <main>
     <div class="ar-heading">
-      <h1>Prueba experimental de realidad aumentada</h1>
-      <p>Abre la tarjeta en otro monitor, inicia la cámara y apunta a la imagen. Toca el cubo para consultar sus coordenadas locales.</p>
+      <h1>AeroLab AR Flow Probe</h1>
+      <p>Abre la tarjeta en otro monitor, inicia la cámara y apunta a la imagen. Toca el corte para consultar la velocidad media de DrivAerML.</p>
     </div>
     <div class="ar-layout">
       <section class="ar-view" aria-label="Cámara y seguimiento">
+        <div class="ar-camera-bar">
+          <div class="ar-camera-buttons">
+            <button id="ar-start" type="button">Iniciar cámara</button>
+            <button id="ar-stop" type="button" disabled>Detener cámara</button>
+          </div>
+          <p id="ar-state" role="status" data-state="idle">Cámara detenida.</p>
+        </div>
         <div id="ar-stage" class="ar-stage" aria-label="Vista de la cámara">
           <p id="ar-placeholder">La vista de cámara aparecerá aquí al iniciarla.</p>
         </div>
-        <div class="ar-controls">
-          <button id="ar-start" type="button">Iniciar cámara</button>
-          <button id="ar-stop" type="button" disabled>Detener cámara</button>
-          <label><input id="ar-axes" type="checkbox"> Mostrar ejes XYZ</label>
+        <div class="ar-controls" aria-label="Controles de visualización">
+          <label><input id="ar-vehicle" type="checkbox" checked disabled> Mostrar carrocería</label>
+          <label><input id="ar-field" type="checkbox" checked disabled> Mostrar plano</label>
+          <label class="ar-opacity">Opacidad <input id="ar-opacity" type="range" min="0" max="100" value="78" disabled>
+            <output id="ar-opacity-value" for="ar-opacity">78 %</output>
+          </label>
+        </div>
+        <div id="ar-legend" class="ar-legend" hidden>
+          <div><strong>Magnitud de velocidad media · m/s</strong><div id="ar-ramp"></div><div id="ar-ticks"></div></div>
+          <ul aria-label="Estados de la máscara">
+            <li><i class="ar-swatch-solid"></i>Sólido verificado</li>
+            <li><i class="ar-swatch-empty"></i>Sin datos</li>
+          </ul>
         </div>
       </section>
       <aside>
         <section class="ar-panel" aria-labelledby="ar-readout-title">
-          <h2 id="ar-readout-title">Seguimiento</h2>
-          <p id="ar-state" role="status" data-state="idle">Cámara detenida.</p>
-          <dl><dt>Coordenadas en el ancla</dt><dd><output id="ar-coordinates">—</output></dd></dl>
-          <p class="ar-units">Las coordenadas se expresan en anchos de la imagen objetivo.</p>
+          <h2 id="ar-readout-title">Sonda científica</h2>
+          <p id="ar-case">DrivAerML · Velocidad media precalculada</p>
+          <p id="ar-probe-status" role="status" data-status="tracking-unavailable">Apunta a la tarjeta para habilitar la sonda.</p>
+          <dl class="ar-values">
+            <div><dt>X, Y, Z · m</dt><dd id="ar-position">—</dd></div>
+            <div><dt>Columna, fila desde 0</dt><dd id="ar-cell">—</dd></div>
+            <div><dt>Ux, Uy, Uz · m/s</dt><dd id="ar-vector">—</dd></div>
+            <div><dt>Magnitud 3D</dt><dd id="ar-speed">—</dd></div>
+            <div><dt>Magnitud proyectada XZ</dt><dd id="ar-projected">—</dd></div>
+            <div><dt>Ángulo en XZ desde +X</dt><dd id="ar-angle">—</dd></div>
+          </dl>
         </section>
         <section class="ar-panel" aria-labelledby="ar-target-title">
-          <h2 id="ar-target-title">Imagen objetivo</h2>
-          <img class="ar-target" src="/targets/target.png" alt="Tarjeta oficial de demostración de MindAR">
-          <a class="ar-target-link" href="./targets/target.png" target="_blank" rel="noopener">Abrir tarjeta en otra pestaña</a>
-          <a class="ar-target-link" href="./licenses/mindar.txt">Licencias de MindAR y la tarjeta</a>
+          <h2 id="ar-target-title">Tarjeta y fuentes</h2>
+          <a class="ar-target-link" href="./targets/card.html" target="_blank" rel="noopener">
+            <img class="ar-target" src="/targets/target.png" alt="">Abrir tarjeta de MindAR
+          </a>
+          <a class="ar-source-link" href="./cfd/drivaerml/run_1/ATTRIBUTION.md">Atribución de DrivAerML</a>
+          <a class="ar-source-link" href="./cfd/drivaerml/run_1/LICENSE.txt">Licencia CC BY-SA 4.0</a>
+          <a class="ar-source-link" href="./licenses/mindar.txt">Licencias de MindAR y la tarjeta</a>
         </section>
       </aside>
     </div>

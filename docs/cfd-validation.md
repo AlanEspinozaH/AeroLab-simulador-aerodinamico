@@ -64,4 +64,4 @@ El [manifiesto](../public/cfd/drivaerml/run_1/metadata.json) conserva los SHA-25
 
 Se verificaron el GLB registrado, el corte, la escala, la cámara, el ajuste de opacidad, las consultas en flujo libre y estela y los dos estados inválidos. El túnel conservó la lectura de canal vacío de 4,00 m/s. La entrada experimental AR abrió en reposo y pasó la prueba de importación de MindAR. Las capturas se localizan en `data/work/drivaerml/run_1/browser/`.
 
-El paquete proporciona un caso medio estático y un único plano. Para llevarlo a MindAR en la Sesión 5, hace falta una calibración de metros por ancho del blanco y una comprobación de rendimiento y precisión táctil en un teléfono físico. El proveedor, el marco métrico y el recorte ya están disponibles para esa integración.
+El mismo paquete de un caso medio y un plano se usa en AeroLab AR Flow Probe. La escala del grupo de presentación sitúa el recorte en la tarjeta. La comprobación de rendimiento y precisión táctil en un teléfono físico se describe en la guía de AR. [Integración científica con MindAR](ar-cfd-integration.md)

@@ -2,6 +2,8 @@
 
 Sesión 3.5 de AeroLab UNI · 3 de diciembre de 2026 · `feature/ar-flow-probe` · base `8fe5976`.
 
+Esta página documenta la prueba de concepto de la Sesión 3.5. La página AR actual y su script de navegador usan el caso científico DrivAerML. [Integración de la Sesión 5 e instrucciones vigentes](ar-cfd-integration.md)
+
 ## Compatibilidad
 
 El artefacto oficial de MindAR 1.2.5 importa `sRGBEncoding` y configura `outputEncoding`. Three.js r180 expone `SRGBColorSpace` y `outputColorSpace`. El import estático original falla antes de inicializar el seguimiento. El requisito `three >=0.136.0` del paquete carece de un límite superior que refleje la ruptura. [Paquete oficial](https://registry.npmjs.org/mind-ar/1.2.5) · [Incidencia #497](https://github.com/hiukim/mind-ar-js/issues/497)
@@ -83,18 +85,18 @@ node scripts/verify-ar-browser.mjs --smoke
 node scripts/verify-ar-browser.mjs
 ```
 
-La prueba completa genera un archivo Y4M con la tarjeta, un intervalo sin imagen y la tarjeta de nuevo. Chrome 158.0.8127.37 usó ese archivo como entrada de vídeo por `getUserMedia`, con WebGL mediante SwiftShader. Chrome DevTools controla el permiso, los toques y el tamaño de pantalla. La prueba registró avisos de rendimiento al leer píxeles (`ReadPixels`) y pasó las comprobaciones de errores de JavaScript y WebGL. Guarda una captura PNG con el cubo seleccionado y muestra la ruta al terminar. La evidencia verifica el reconocimiento de MindAR bajo entrada controlada. La cámara física, el rendimiento y la estabilidad en dispositivos móviles están pendientes de prueba.
+La prueba histórica generó un archivo Y4M con la tarjeta, un intervalo sin imagen y la tarjeta de nuevo. Chrome 158.0.8127.37 usó ese archivo como entrada de vídeo por `getUserMedia`, con WebGL mediante SwiftShader. Chrome DevTools controló el permiso, los toques y el tamaño de pantalla. La prueba registró avisos de rendimiento al leer píxeles (`ReadPixels`) y pasó las comprobaciones de errores de JavaScript y WebGL. El script vigente guarda capturas de la integración científica. [Evidencia y comandos vigentes](ar-cfd-integration.md)
 
 ## Prueba manual desde Android
 
 1. Ejecuta `npm ci` y luego `npm run dev -- --host localhost --port 5173 --strictPort` en el equipo de desarrollo.
 2. Activa la depuración USB en Android, conecta el teléfono y acepta la autorización de depuración. En Chrome de escritorio, abre `chrome://inspect/#devices` y activa **Discover USB devices**.
 3. En **Port forwarding**, añade el puerto de dispositivo `5173` con destino `localhost:5173` y activa **Enable port forwarding**.
-4. En Chrome Android, abre `http://localhost:5173/ar.html`. En el monitor, abre `http://localhost:5173/targets/target.png`.
-5. Pulsa **Iniciar cámara**, concede el permiso y apunta a la tarjeta. Toca el cubo. Aparta el teléfono y vuelve a apuntar. Prueba ambas orientaciones, detén y reinicia la sesión, y comprueba que el indicador de cámara se apaga al pulsar **Detener cámara** y al salir de la página. [Reenvío local por USB en Chrome DevTools](https://developer.chrome.com/docs/devtools/remote-debugging/local-server/)
+4. En Chrome Android, abre `http://localhost:5173/ar.html`. En el monitor, abre `http://localhost:5173/targets/card.html`.
+5. Pulsa **Iniciar cámara**, concede el permiso y apunta a la tarjeta. Toca el corte científico. Aparta el teléfono y vuelve a apuntar. Prueba ambas orientaciones, detén y reinicia la sesión, y comprueba que el indicador de cámara se apaga al pulsar **Detener cámara** y al salir de la página. [Reenvío local por USB en Chrome DevTools](https://developer.chrome.com/docs/devtools/remote-debugging/local-server/)
 
 Como alternativa, sirve `dist/` en la red local con HTTPS mediante un servidor o proxy del equipo de desarrollo. Usa un nombre de host accesible desde el teléfono y un certificado válido para ese nombre cuya CA ya sea de confianza en Android. Abre `https://<host-de-desarrollo>:<puerto>/ar.html`. Mantén activas las políticas de seguridad del navegador.
 
 ## Límites y siguiente decisión
 
-El cubo prueba la cadena cámara, seguimiento, renderizado y raycasting. La orientación física de un teléfono, la luz, el enfoque y los reflejos del monitor pueden afectar la detección. SwiftShader en escritorio tampoco mide la memoria, el calentamiento ni los fotogramas por segundo en móviles. Antes de validar la experiencia en la Sesión 4, prueba el recorrido completo con cámara física en Android y verifica Safari iOS si el proyecto requiere ese navegador.
+La prueba de concepto verificó la cadena de cámara, seguimiento, renderizado y raycasting. La orientación física de un teléfono, la luz, el enfoque y los reflejos del monitor pueden afectar la detección. La prueba en Android físico permitirá medir memoria, temperatura y fotogramas por segundo en la experiencia científica actual.

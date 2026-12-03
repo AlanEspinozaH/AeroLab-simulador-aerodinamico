@@ -14,6 +14,7 @@ export function cameraErrorMessage(error) {
     case 'NotReadableError':
     case 'TrackStartError': return 'La cámara dejó de estar disponible. Comprueba si otra aplicación la está usando.';
     case 'NotSupportedError': return 'Este navegador no ofrece acceso a la cámara.';
+    case 'CfdCaseError': return `No se pudo cargar DrivAerML. ${error.message}`;
     default: return 'No se pudo iniciar o mantener el seguimiento. Revisa WebGL 2 y vuelve a intentarlo.';
   }
 }

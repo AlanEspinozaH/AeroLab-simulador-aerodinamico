@@ -22,15 +22,18 @@ export function decodeCase(metadata,velocityBuffer,validityBuffer) {
   return {metadata,velocity,validity,provider:new CFDFieldProvider(metadata,velocity,validity)};
 }
 
-async function resource(url,request) {
-  const response=await request(url);
+async function resource(url,request,signal) {
+  signal?.throwIfAborted();
+  const response=await request(url,{signal});
+  signal?.throwIfAborted();
   if (!response.ok) throw new Error(`${url.pathname.split('/').at(-1)} (HTTP ${response.status})`);
   return response;
 }
 
-export async function loadCfdCase(base,{request=fetch}={}) {
-  const get=name=>resource(new URL(name,base),request);
+export async function loadCfdCase(base,{request=fetch,signal}={}) {
+  const get=name=>resource(new URL(name,base),request,signal);
   const metadata=await (await get('metadata.json')).json();
+  signal?.throwIfAborted();
   if (metadata.source?.kind!=='cfd' || !Number.isFinite(metadata.displayMaxSpeed) ||
       !(metadata.displayMaxSpeed>0) || !(metadata.source.referenceSpeed>0) ||
       metadata.transform?.vehicleGlbFrame!=='scene' || !metadata.vehicleName) {
@@ -38,9 +41,11 @@ export async function loadCfdCase(base,{request=fetch}={}) {
   }
   const buffers=await Promise.all(['velocity.bin','validity.bin','vehicle.glb'].map(async name=>{
     const buffer=await (await get(name)).arrayBuffer();
+    signal?.throwIfAborted();
     if (buffer.byteLength!==metadata.artifacts?.[name]?.bytes) throw new RangeError(`Tamaño incorrecto de ${name}`);
     return buffer;
   }));
+  signal?.throwIfAborted();
   return {...decodeCase(metadata,buffers[0],buffers[1]),vehicleBuffer:buffers[2]};
 }
 

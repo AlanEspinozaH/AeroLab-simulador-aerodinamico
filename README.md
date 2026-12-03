@@ -22,7 +22,7 @@ La barra superior permite recorrer las tres páginas. Con Vite en su puerto habi
 | --- | --- | --- |
 | Túnel didáctico | `/index.html` | Flujo MAC 2.5D, sonda y experimentos B/C. |
 | CFD científico | `/cfd.html` | Automóvil DrivAer Notchback y velocidad media publicada en `run_1`, con corte, órbita y sonda XYZ. |
-| Realidad aumentada | `/ar.html` | Prueba experimental de cámara, tarjeta y selección táctil de un cubo. |
+| Realidad aumentada | `/ar.html` | AeroLab AR Flow Probe. Notchback y corte DrivAerML anclados a una tarjeta, con sonda táctil en metros y m/s. |
 
 Para demostrar el laboratorio, abre **CFD científico**, gira la **Vista 3D** y cambia a **Corte longitudinal**. Toca el flujo antes del capó y la estela tras el vehículo. Compara la magnitud 3D con la proyección XZ y consulta la leyenda para distinguir sólido y ausencia de datos. El paquete derivado se sirve desde `public/cfd/drivaerml/run_1/`. [Pipeline reproducible](docs/cfd-pipeline.md) · [Validación científica](docs/cfd-validation.md)
 
@@ -39,9 +39,9 @@ Para demostrar el laboratorio, abre **CFD científico**, gira la **Vista 3D** y 
 
 Marca **Activar sonda** en **Corte longitudinal** o **Túnel 3D** y haz clic o toca el plano. La flecha indica la dirección de la velocidad proyectada. El panel muestra la posición, las componentes `u` y `v` en m/s y el tiempo de la lectura. Puedes pausar y pulsar **Un paso** sin perder el punto. Si la carrocería tapa el plano, usa el corte longitudinal. [Guía de la sonda y demostración](docs/flow-probe-raycasting.md)
 
-## Prueba experimental de realidad aumentada
+## AeroLab AR Flow Probe
 
-Con Vite en ejecución, abre `http://localhost:5173/ar.html`. Muestra la [tarjeta objetivo](public/targets/target.png) en otro monitor. Pulsa **Iniciar cámara**, apunta a la tarjeta y toca el cubo para consultar sus coordenadas en el ancla. La cámara requiere HTTPS o localhost. [Compatibilidad y prueba desde Android por USB](docs/mindar-compatibility.md)
+Con Vite en ejecución, abre `http://localhost:5173/ar.html` y muestra `http://localhost:5173/targets/card.html` en otro monitor. Pulsa **Iniciar cámara**, apunta a la tarjeta y toca el corte para consultar X, Y, Z y la velocidad media de DrivAerML. Oculta la carrocería para acceder a un punto ocluido. La cámara requiere HTTPS o localhost. [Guía y prueba desde Android por USB](docs/ar-cfd-integration.md)
 
 ---
 
