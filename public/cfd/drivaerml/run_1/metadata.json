@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "grid": {
+    "columns": 640,
+    "rows": 180,
+    "xMin": -3.117033988237381,
+    "xMax": 11.464361381530761,
+    "verticalMin": -0.31759700179100037,
+    "verticalMax": 3.7821317225694657
+  },
+  "coordinateSystem": {
+    "horizontalAxis": "x",
+    "verticalAxis": "z",
+    "normalAxis": "y",
+    "planeOffset": 0
+  },
+  "units": {
+    "position": "m",
+    "velocity": "m/s"
+  },
+  "source": {
+    "kind": "cfd",
+    "id": "drivaerml-run_1-y0",
+    "dataset": "neashton/drivaerml",
+    "revision": "5d448b209bf654503c64ce7261c34fa125f46392",
+    "caseId": "run_1",
+    "geometry": "run_1/drivaer_1.stl",
+    "slice": "run_1/slices/yNormal_p00000.vtp",
+    "array": "UMeanTrim",
+    "association": "cell",
+    "license": "CC BY-SA 4.0",
+    "resampling": "Containing projected VTP polygon, native cell vector",
+    "referenceSpeed": 38.889
+  },
+  "vehicleName": "DrivAer Notchback",
+  "displayMaxSpeed": 60,
+  "inputs": {
+    "run_1/drivaer_1.stl": {
+      "bytes": 142385186,
+      "sha256": "411e6651284a26fc94924106b833fd79febc6deba63922c929dd8acfc99720d2"
+    },
+    "run_1/slices/yNormal_p00000.vtp": {
+      "bytes": 21788863,
+      "sha256": "2a014d766c6f5ce8435da59177708164cce9fc10c0d8be7af576ce7dfbb736ee"
+    },
+    "run_1/geo_parameters_1.csv": {
+      "bytes": 413,
+      "sha256": "b1dffcadbccf67228848daebf07a17531a62985ebb59f5097a22aa05a8ae2ea4"
+    },
+    "run_1/geo_ref_1.csv": {
+      "bytes": 125,
+      "sha256": "ff4439f3d49ae8bedad6f9407c2ae269b01cfcc9496e2189db127b8908da6660"
+    },
+    "LICENSE.txt": {
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  },
+  "transform": {
+    "positions": [
+      "X - xMin",
+      "Z - verticalMin",
+      "-Y"
+    ],
+    "vectors": [
+      "Ux",
+      "Uz",
+      "-Uy"
+    ],
+    "vehicleGlbFrame": "scene",
+    "vehicleBoundsSceneM": {
+      "min": [
+        2.351849317550659,
+        -0.0020429790019989014,
+        -1.010468602180481
+      ],
+      "max": [
+        7.055565357208252,
+        1.5127203464508057,
+        1.010468602180481
+      ]
+    }
+  },
+  "processing": {
+    "locator": "vtkStaticCellLocator",
+    "decimator": "vtkQuadricDecimation",
+    "triangleTarget": 85000,
+    "seed": 407411,
+    "solidPolicy": "Agreement of closed STL XZ sections, only without VTP support",
+    "solidSectionOffsetsM": [
+      -0.0005,
+      0.0005
+    ],
+    "groundZ": -0.31759700179100037,
+    "inletDirection": "+X",
+    "cropVehicleLengths": [
+      0.5,
+      1.6,
+      0.55
+    ]
+  },
+  "artifacts": {
+    "ATTRIBUTION.md": {
+      "bytes": 958,
+      "sha256": "b13b794af99677b6e861e0172552e66cd587ef1fe2e8d24e2c39a7820dcb2935"
+    },
+    "LICENSE.txt": {
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    },
+    "validity.bin": {
+      "bytes": 115200,
+      "sha256": "94f56e34b29269b8461bb993e7820dd612d45679f2f72dc60a04cd4e76cbad46"
+    },
+    "vehicle.glb": {
+      "bytes": 1797948,
+      "sha256": "9cf92000415ebc9dc0d5441bd04307c7dc919f3ba33f3b5e228382e3d711a382"
+    },
+    "velocity.bin": {
+      "bytes": 1382400,
+      "sha256": "2131555c82029007e4c41f5b2d0b8bc72b9c68cf18a6649c68a948af2d23dae1"
+    }
+  }
+}

@@ -1,0 +1,1066 @@
+{
+  "geometry": {
+    "stlBoundsM": [
+      -0.7651960253715515,
+      3.9384799003601074,
+      -1.0102499723434448,
+      1.0102499723434448,
+      -0.31964099407196045,
+      1.1951099634170532
+    ],
+    "simplifiedBoundsM": [
+      -0.7651845812797546,
+      3.9385313987731934,
+      -1.010468602180481,
+      1.010468602180481,
+      -0.31963998079299927,
+      1.195123314857483
+    ],
+    "dimensionsM": [
+      4.703675925731659,
+      2.0204999446868896,
+      1.5147509574890137
+    ],
+    "originalTriangles": 753234,
+    "simplifiedTriangles": 85000,
+    "reductionFraction": 0.8871532618017774,
+    "originalToSimplified": {
+      "samples": 10000,
+      "rmseM": 9.330454753163545e-05,
+      "p95M": 0.00020506146617687055,
+      "maxSampleM": 0.0009537503370713245
+    },
+    "simplifiedToOriginal": {
+      "samples": 10000,
+      "rmseM": 9.517223895236491e-05,
+      "p95M": 0.00020358152209781145,
+      "maxSampleM": 0.0011046447887878964
+    },
+    "topology": {
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "connectedRegions": 1
+    },
+    "sectionSegments": 1781,
+    "closedLoops": 3,
+    "ambiguousSectionComponents": 1,
+    "verificationSections": [
+      {
+        "offsetM": -0.0005,
+        "loops": 4,
+        "ambiguous": 0
+      },
+      {
+        "offsetM": 0.0005,
+        "loops": 4,
+        "ambiguous": 0
+      }
+    ]
+  },
+  "vtpBoundsM": [
+    -40.0,
+    80.0,
+    -0.0004576561623252928,
+    0.0003730247844941914,
+    -0.31759700179100037,
+    19.682403564453125
+  ],
+  "vtpPoints": 174274,
+  "vtpPolygons": 169446,
+  "projectedTriangles": 342691,
+  "inflowProbeXYZ": [
+    [
+      37.542057037353516,
+      -0.030061572790145874,
+      0.6831291913986206
+    ],
+    [
+      38.009544372558594,
+      -0.041530363261699677,
+      0.7180477380752563
+    ],
+    [
+      38.44534683227539,
+      0.04367855191230774,
+      0.6157046556472778
+    ]
+  ],
+  "inflowProbeXZ": [
+    [
+      -2.917033988237381,
+      1.0
+    ],
+    [
+      -2.917033988237381,
+      1.8
+    ],
+    [
+      -2.917033988237381,
+      2.8
+    ]
+  ],
+  "maxNormalizedSpeedDifference": 2.384185791015625e-07,
+  "selection": [
+    640,
+    180
+  ],
+  "cropM": [
+    -3.117033988237381,
+    11.464361381530761,
+    -0.31759700179100037,
+    3.7821317225694657
+  ],
+  "resolutions": [
+    {
+      "columns": 160,
+      "rows": 45,
+      "regionMetrics": {
+        "global": {
+          "samples": 24000,
+          "jointValid": 22091,
+          "validReferenceFraction": 0.9231666666666667,
+          "validGridFraction": 0.92375,
+          "maskMismatchFraction": 0.006125,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              22091,
+              64
+            ],
+            [
+              3,
+              79,
+              1762
+            ]
+          ],
+          "maeXYZ": [
+            0.21588613133363277,
+            0.05175301641272765,
+            0.10838272032894755
+          ],
+          "rmseXYZ": [
+            1.1350976700786746,
+            0.23924562879436664,
+            0.38383946797079993
+          ],
+          "magnitudeRmse": 1.0947727739369502,
+          "vectorRmse": 1.2218911280009193,
+          "normalizedVectorRmse": 0.0314199678058299,
+          "vectorErrorP95": 1.183472688435347
+        },
+        "freeStream": {
+          "samples": 5000,
+          "jointValid": 4999,
+          "validReferenceFraction": 0.9998,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0002,
+          "maskConfusion": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              4999,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.0372747897052555,
+            0.006841527701343035,
+            0.029991951357676856
+          ],
+          "rmseXYZ": [
+            0.07523565700047662,
+            0.024422681821002212,
+            0.060948181537814214
+          ],
+          "magnitudeRmse": 0.07412294372674937,
+          "vectorRmse": 0.09985766021888182,
+          "normalizedVectorRmse": 0.0025677610691681916,
+          "vectorErrorP95": 0.22649969572975365
+        },
+        "nearSurface": {
+          "samples": 6000,
+          "jointValid": 2693,
+          "validReferenceFraction": 0.5451666666666667,
+          "validGridFraction": 0.621,
+          "maskMismatchFraction": 0.2783333333333333,
+          "maskConfusion": [
+            [
+              0,
+              15,
+              4
+            ],
+            [
+              23,
+              2693,
+              555
+            ],
+            [
+              55,
+              1018,
+              1637
+            ]
+          ],
+          "maeXYZ": [
+            5.347380959929264,
+            1.0922724432391602,
+            1.6594703855599664
+          ],
+          "rmseXYZ": [
+            8.98372498770935,
+            2.0236973503076503,
+            2.9198252518461416
+          ],
+          "magnitudeRmse": 8.253292575662964,
+          "vectorRmse": 9.660644135964992,
+          "normalizedVectorRmse": 0.24841585373666053,
+          "vectorErrorP95": 21.667445729483394
+        },
+        "above": {
+          "samples": 5000,
+          "jointValid": 5000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.047541753387451174,
+            0.009108034087631677,
+            0.0697258632324636
+          ],
+          "rmseXYZ": [
+            0.10194829994279718,
+            0.025669989075334052,
+            0.14765387273331013
+          ],
+          "magnitudeRmse": 0.10249408963971071,
+          "vectorRmse": 0.18125691802935107,
+          "normalizedVectorRmse": 0.004660878861100852,
+          "vectorErrorP95": 0.39876823084485996
+        },
+        "wake": {
+          "samples": 6000,
+          "jointValid": 6000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.21880050683766603,
+            0.09787358231810746,
+            0.12159285749493089
+          ],
+          "rmseXYZ": [
+            0.6769442213859501,
+            0.2835453564921821,
+            0.27186763114808254
+          ],
+          "magnitudeRmse": 0.6695355345873187,
+          "vectorRmse": 0.7826643322154009,
+          "normalizedVectorRmse": 0.020125596755262435,
+          "vectorErrorP95": 1.469591732914155
+        },
+        "coverageEdges": {
+          "samples": 5000,
+          "jointValid": 2092,
+          "validReferenceFraction": 0.5894,
+          "validGridFraction": 0.5834,
+          "maskMismatchFraction": 0.3392,
+          "maskConfusion": [
+            [
+              0,
+              11,
+              1
+            ],
+            [
+              16,
+              2092,
+              839
+            ],
+            [
+              15,
+              814,
+              1212
+            ]
+          ],
+          "maeXYZ": [
+            4.976742016927946,
+            0.8314660153471144,
+            1.5203076292251827
+          ],
+          "rmseXYZ": [
+            7.845056789477253,
+            1.8703531042534591,
+            3.229374440583472
+          ],
+          "magnitudeRmse": 7.388718782283472,
+          "vectorRmse": 8.687462002346132,
+          "normalizedVectorRmse": 0.22339124179963823,
+          "vectorErrorP95": 17.331736726712524
+        },
+        "ground": {
+          "samples": 5000,
+          "jointValid": 5000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            1.5699000022888183,
+            0.18247529847076804,
+            0.26033280209485093
+          ],
+          "rmseXYZ": [
+            2.92029291961139,
+            0.3089245927872112,
+            0.3764051066167754
+          ],
+          "magnitudeRmse": 2.9036681413444,
+          "vectorRmse": 2.9606124272941505,
+          "normalizedVectorRmse": 0.07612981633094577,
+          "vectorErrorP95": 6.795383586562794
+        },
+        "underbody": {
+          "samples": 5000,
+          "jointValid": 3334,
+          "validReferenceFraction": 0.6984,
+          "validGridFraction": 0.7076,
+          "maskMismatchFraction": 0.0724,
+          "maskConfusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              5,
+              3334,
+              153
+            ],
+            [
+              0,
+              202,
+              1304
+            ]
+          ],
+          "maeXYZ": [
+            2.8608117928481525,
+            0.39101298022686776,
+            0.53660382537301
+          ],
+          "rmseXYZ": [
+            5.637404649835336,
+            0.9315447398089428,
+            1.3037307680626473
+          ],
+          "magnitudeRmse": 5.303321490836249,
+          "vectorRmse": 5.860701383268414,
+          "normalizedVectorRmse": 0.1507033192745613,
+          "vectorErrorP95": 10.462510938061905
+        }
+      },
+      "maskCellCounts": [
+        1,
+        6663,
+        536
+      ],
+      "projectedFluidInsideClosedLoops": 0,
+      "maxFloat32ExportError": 0.0
+    },
+    {
+      "columns": 320,
+      "rows": 90,
+      "regionMetrics": {
+        "global": {
+          "samples": 24000,
+          "jointValid": 22126,
+          "validReferenceFraction": 0.9231666666666667,
+          "validGridFraction": 0.9232916666666666,
+          "maskMismatchFraction": 0.002625,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              22126,
+              30
+            ],
+            [
+              0,
+              33,
+              1811
+            ]
+          ],
+          "maeXYZ": [
+            0.12331397115757761,
+            0.027829097731601832,
+            0.05924611801217745
+          ],
+          "rmseXYZ": [
+            0.6604608355389349,
+            0.13538935443361233,
+            0.26944747468122643
+          ],
+          "magnitudeRmse": 0.6652459736598196,
+          "vectorRmse": 0.7260445814044957,
+          "normalizedVectorRmse": 0.0186696644656457,
+          "vectorErrorP95": 0.6828660054225328
+        },
+        "freeStream": {
+          "samples": 5000,
+          "jointValid": 4996,
+          "validReferenceFraction": 0.9998,
+          "validGridFraction": 0.9994,
+          "maskMismatchFraction": 0.0008,
+          "maskConfusion": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              4996,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.01893927251175941,
+            0.0035865344959061392,
+            0.014059957243230722
+          ],
+          "rmseXYZ": [
+            0.05085808199893875,
+            0.01821775832029693,
+            0.03907305581054121
+          ],
+          "magnitudeRmse": 0.05008278656969691,
+          "vectorRmse": 0.06667184498123024,
+          "normalizedVectorRmse": 0.0017144139726202844,
+          "vectorErrorP95": 0.16255222909031108
+        },
+        "nearSurface": {
+          "samples": 6000,
+          "jointValid": 2861,
+          "validReferenceFraction": 0.5451666666666667,
+          "validGridFraction": 0.5386666666666666,
+          "maskMismatchFraction": 0.13133333333333333,
+          "maskConfusion": [
+            [
+              0,
+              12,
+              7
+            ],
+            [
+              0,
+              2861,
+              410
+            ],
+            [
+              0,
+              359,
+              2351
+            ]
+          ],
+          "maeXYZ": [
+            3.0482317845692566,
+            0.6192299842518247,
+            0.9880479038323059
+          ],
+          "rmseXYZ": [
+            5.678001411524619,
+            1.2578505739106314,
+            2.0018026044858086
+          ],
+          "magnitudeRmse": 5.3335286102081545,
+          "vectorRmse": 6.150536705271293,
+          "normalizedVectorRmse": 0.15815620626067248,
+          "vectorErrorP95": 13.852129955885436
+        },
+        "above": {
+          "samples": 5000,
+          "jointValid": 5000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.025949505615234375,
+            0.005304498128569685,
+            0.0372952792448923
+          ],
+          "rmseXYZ": [
+            0.06764275390047307,
+            0.019180385675305955,
+            0.09776264481213637
+          ],
+          "magnitudeRmse": 0.06802825037716935,
+          "vectorRmse": 0.12041994880648892,
+          "normalizedVectorRmse": 0.0030965041221550802,
+          "vectorErrorP95": 0.31487058401918483
+        },
+        "wake": {
+          "samples": 6000,
+          "jointValid": 5999,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 0.9998333333333334,
+          "maskMismatchFraction": 0.00016666666666666666,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5999,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.11273261656446604,
+            0.04875560473694221,
+            0.06039515866150179
+          ],
+          "rmseXYZ": [
+            0.35432416251749393,
+            0.15074625532900224,
+            0.14395154400132282
+          ],
+          "magnitudeRmse": 0.3528259202401001,
+          "vectorRmse": 0.41108647832275536,
+          "normalizedVectorRmse": 0.010570764954685266,
+          "vectorErrorP95": 0.770750405129265
+        },
+        "coverageEdges": {
+          "samples": 5000,
+          "jointValid": 2402,
+          "validReferenceFraction": 0.5894,
+          "validGridFraction": 0.578,
+          "maskMismatchFraction": 0.2076,
+          "maskConfusion": [
+            [
+              0,
+              7,
+              5
+            ],
+            [
+              0,
+              2402,
+              545
+            ],
+            [
+              0,
+              481,
+              1560
+            ]
+          ],
+          "maeXYZ": [
+            3.441654494586133,
+            0.5711954890595717,
+            1.0211369282852978
+          ],
+          "rmseXYZ": [
+            5.930580755986649,
+            1.3296650383490694,
+            2.3142447655507157
+          ],
+          "magnitudeRmse": 5.894549441397179,
+          "vectorRmse": 6.503501061149001,
+          "normalizedVectorRmse": 0.16723240662266967,
+          "vectorErrorP95": 14.181266706996338
+        },
+        "ground": {
+          "samples": 5000,
+          "jointValid": 5000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            1.0956610774993896,
+            0.0966136243637855,
+            0.12965133382961502
+          ],
+          "rmseXYZ": [
+            2.199198686642391,
+            0.17800269505968155,
+            0.19634896208414876
+          ],
+          "magnitudeRmse": 2.1925549883745297,
+          "vectorRmse": 2.2151100960651267,
+          "normalizedVectorRmse": 0.05695981115649995,
+          "vectorErrorP95": 4.80532952529877
+        },
+        "underbody": {
+          "samples": 5000,
+          "jointValid": 3399,
+          "validReferenceFraction": 0.6984,
+          "validGridFraction": 0.6994,
+          "maskMismatchFraction": 0.0382,
+          "maskConfusion": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3399,
+              93
+            ],
+            [
+              0,
+              96,
+              1410
+            ]
+          ],
+          "maeXYZ": [
+            1.591961062705913,
+            0.2107949325763066,
+            0.27667131946489565
+          ],
+          "rmseXYZ": [
+            3.2456293679216555,
+            0.5276153472256941,
+            0.8484742700405616
+          ],
+          "magnitudeRmse": 3.043935389012238,
+          "vectorRmse": 3.3959382408201333,
+          "normalizedVectorRmse": 0.08732387669572715,
+          "vectorErrorP95": 6.031691202171604
+        }
+      },
+      "maskCellCounts": [
+        2,
+        26650,
+        2148
+      ],
+      "projectedFluidInsideClosedLoops": 0,
+      "maxFloat32ExportError": 0.0
+    },
+    {
+      "columns": 640,
+      "rows": 180,
+      "regionMetrics": {
+        "global": {
+          "samples": 24000,
+          "jointValid": 22140,
+          "validReferenceFraction": 0.9231666666666667,
+          "validGridFraction": 0.9232916666666666,
+          "maskMismatchFraction": 0.0014583333333333334,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              22140,
+              16
+            ],
+            [
+              0,
+              19,
+              1825
+            ]
+          ],
+          "maeXYZ": [
+            0.06898175730086466,
+            0.014724993399855306,
+            0.032230067861511676
+          ],
+          "rmseXYZ": [
+            0.479662973547553,
+            0.07680942704548178,
+            0.22376435844153642
+          ],
+          "magnitudeRmse": 0.5147923051376545,
+          "vectorRmse": 0.534833380020627,
+          "normalizedVectorRmse": 0.013752819049618836,
+          "vectorErrorP95": 0.43884676190996447
+        },
+        "freeStream": {
+          "samples": 5000,
+          "jointValid": 4998,
+          "validReferenceFraction": 0.9998,
+          "validGridFraction": 0.9998,
+          "maskMismatchFraction": 0.0004,
+          "maskConfusion": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              4998,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.010766219787475537,
+            0.0014339825445909102,
+            0.007926923389054265
+          ],
+          "rmseXYZ": [
+            0.03795538365454818,
+            0.009853785699801589,
+            0.029071796834305625
+          ],
+          "magnitudeRmse": 0.03735306614314456,
+          "vectorRmse": 0.04881472741045166,
+          "normalizedVectorRmse": 0.0012552322613194387,
+          "vectorErrorP95": 0.12441140304484606
+        },
+        "nearSurface": {
+          "samples": 6000,
+          "jointValid": 3093,
+          "validReferenceFraction": 0.5451666666666667,
+          "validGridFraction": 0.5528333333333333,
+          "maskMismatchFraction": 0.068,
+          "maskConfusion": [
+            [
+              0,
+              13,
+              6
+            ],
+            [
+              0,
+              3093,
+              178
+            ],
+            [
+              0,
+              211,
+              2499
+            ]
+          ],
+          "maeXYZ": [
+            1.7668774386344304,
+            0.4020330884295891,
+            0.5893589616359158
+          ],
+          "rmseXYZ": [
+            3.660930733400161,
+            0.8297650297158494,
+            1.2282962869340794
+          ],
+          "magnitudeRmse": 3.512653503557216,
+          "vectorRmse": 3.94963740206482,
+          "normalizedVectorRmse": 0.10156181444791124,
+          "vectorErrorP95": 7.521526227020809
+        },
+        "above": {
+          "samples": 5000,
+          "jointValid": 5000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.012711199951171875,
+            0.0027682484585093334,
+            0.01952022132128477
+          ],
+          "rmseXYZ": [
+            0.04529826540406856,
+            0.013943469234701317,
+            0.07004999995488646
+          ],
+          "magnitudeRmse": 0.045776201411054825,
+          "vectorRmse": 0.08457751283051597,
+          "normalizedVectorRmse": 0.002174844116087222,
+          "vectorErrorP95": 0.2312074152398384
+        },
+        "wake": {
+          "samples": 6000,
+          "jointValid": 6000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.05850797097509106,
+            0.025527240325500314,
+            0.032318703616193184
+          ],
+          "rmseXYZ": [
+            0.20156755986841066,
+            0.086157825092278,
+            0.08651829631229153
+          ],
+          "magnitudeRmse": 0.20090071271106522,
+          "vectorRmse": 0.23566515994673123,
+          "normalizedVectorRmse": 0.006059943941647541,
+          "vectorErrorP95": 0.49731657108968813
+        },
+        "coverageEdges": {
+          "samples": 5000,
+          "jointValid": 2726,
+          "validReferenceFraction": 0.5894,
+          "validGridFraction": 0.6034,
+          "maskMismatchFraction": 0.103,
+          "maskConfusion": [
+            [
+              0,
+              9,
+              3
+            ],
+            [
+              0,
+              2726,
+              221
+            ],
+            [
+              0,
+              282,
+              1759
+            ]
+          ],
+          "maeXYZ": [
+            2.0914335865718714,
+            0.40810309532724215,
+            0.5577371948134003
+          ],
+          "rmseXYZ": [
+            3.4826998979415733,
+            0.904679520747871,
+            1.1771414460444842
+          ],
+          "magnitudeRmse": 3.4387931113540016,
+          "vectorRmse": 3.7859352343085018,
+          "normalizedVectorRmse": 0.097352342161241,
+          "vectorErrorP95": 7.879386457348217
+        },
+        "ground": {
+          "samples": 5000,
+          "jointValid": 5000,
+          "validReferenceFraction": 1.0,
+          "validGridFraction": 1.0,
+          "maskMismatchFraction": 0.0,
+          "maskConfusion": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5000,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "maeXYZ": [
+            0.6782716220855712,
+            0.049012347006140045,
+            0.06367867885050946
+          ],
+          "rmseXYZ": [
+            1.509559120297124,
+            0.11077046001146436,
+            0.11018151907589842
+          ],
+          "magnitudeRmse": 1.5070966665731522,
+          "vectorRmse": 1.5176227461491385,
+          "normalizedVectorRmse": 0.039024473402482406,
+          "vectorErrorP95": 3.151946254809143
+        },
+        "underbody": {
+          "samples": 5000,
+          "jointValid": 3453,
+          "validReferenceFraction": 0.6984,
+          "validGridFraction": 0.7042,
+          "maskMismatchFraction": 0.0216,
+          "maskConfusion": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              3453,
+              37
+            ],
+            [
+              0,
+              67,
+              1439
+            ]
+          ],
+          "maeXYZ": [
+            0.8785602901656318,
+            0.13873198696972577,
+            0.1675044578825974
+          ],
+          "rmseXYZ": [
+            1.8970372668427744,
+            0.42025411464760504,
+            0.5837766928718544
+          ],
+          "magnitudeRmse": 1.8723604332728367,
+          "vectorRmse": 2.028831964409313,
+          "normalizedVectorRmse": 0.05216981574248021,
+          "vectorErrorP95": 3.7221855383510722
+        }
+      },
+      "maskCellCounts": [
+        2,
+        106627,
+        8571
+      ],
+      "projectedFluidInsideClosedLoops": 0,
+      "maxFloat32ExportError": 0.0
+    }
+  ]
+}

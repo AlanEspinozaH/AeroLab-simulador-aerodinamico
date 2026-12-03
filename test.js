@@ -204,3 +204,4 @@ for (const speed of [4,8]) {
 await import('./tests/flow-probe.test.js');
 await import('./tests/probe-raycast.test.js');
 await import('./tests/ar.test.js');
+await import('./tests/cfd-viewer.test.js');

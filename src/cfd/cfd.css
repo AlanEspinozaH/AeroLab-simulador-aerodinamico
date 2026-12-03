@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  font: 15px "Segoe UI", sans-serif;
+  color: #ebf2f5;
+  background: #0b151f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.cfd-main { max-width: 1590px; margin: auto; padding: clamp(16px,3.4vw,52px); }
+.cfd-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; margin-bottom: 22px; }
+.cfd-heading h1 { font-size: clamp(32px,5vw,62px); letter-spacing: -.055em; margin: 0 0 6px; line-height: 1.06; }
+.cfd-heading p { margin: 0; color: #afc4d0; }
+.cfd-heading .cfd-reference {
+  color: #aeede3;
+  background: #142d37;
+  border: 1px solid #365765;
+  padding: 8px 11px;
+  border-radius: 7px;
+  font: 14px ui-monospace,monospace;
+}
+.cfd-workspace { display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,305px); gap: 18px; }
+.cfd-view,.cfd-panel { background: #131f2c; border: 1px solid #2e4352; border-radius: 10px; }
+.cfd-view { overflow: hidden; }
+.cfd-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; padding: 12px; align-items: center; }
+.cfd-camera { display: flex; flex-wrap: wrap; gap: 5px; margin-right: auto; }
+.cfd-controls button {
+  font: inherit;
+  font-size: 13px;
+  color: #deeaf0;
+  background: #1c303e;
+  border: 1px solid #435b69;
+  border-radius: 5px;
+  padding: 7px 9px;
+  cursor: pointer;
+}
+.cfd-controls button[aria-pressed=true] { color: #09201f; background: #94e8db; border-color: #94e8db; font-weight: 650; }
+.cfd-controls button:disabled { opacity: .55; cursor: default; }
+.cfd-controls label { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; }
+.cfd-controls input { accent-color: #87e2d5; margin: 0; }
+.cfd-opacity input { width: clamp(58px,8vw,110px); }
+.cfd-opacity output { min-width: 39px; color: #b2f1e7; font-variant-numeric: tabular-nums; text-align: end; }
+.cfd-viewport {
+  position: relative;
+  height: clamp(340px,41vw,555px);
+  background: #101d2b;
+  border-block: 1px solid #2e4352;
+}
+.cfd-viewport canvas { display: block; touch-action: none; cursor: crosshair; }
+.cfd-viewport #cfd-loading { position: absolute; inset: 36% 16px auto; text-align: center; color: #b9d2e1; }
+.cfd-viewport #cfd-loading[role=alert] { color: #ffb19f; }
+.cfd-axes { display: none; position: absolute; bottom: 14px; left: 15px; color: #9cc0ca; font: 12px ui-monospace,monospace; pointer-events: none; }
+.cfd-viewport[data-camera=section] { height: clamp(280px,32vw,475px); }
+.cfd-viewport[data-camera=section] .cfd-axes { display: block; }
+.cfd-legend { padding: 15px 18px; display: flex; flex-wrap: wrap; align-items: end; gap: 10px 22px; }
+.cfd-legend>div { flex: 1 1 225px; max-width: 430px; }
+.cfd-legend strong { font-size: 13px; font-weight: 600; }
+.cfd-ramp { height: 9px; margin-top: 8px; border-radius: 3px; }
+.cfd-ticks { display: flex; justify-content: space-between; font: 12px ui-monospace,monospace; color: #c4d7df; margin-top: 4px; }
+.cfd-legend ul { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 13px; list-style: none; font-size: 12px; color: #bbcdd7; }
+.cfd-legend li { display: flex; align-items: center; gap: 6px; }
+.cfd-legend i { width: 13px; height: 13px; border-radius: 2px; border: 1px solid #838ca0; }
+.cfd-swatch-solid { background: #5c6373; }
+.cfd-swatch-empty { background: repeating-linear-gradient(120deg,#1d2431 0 3px,#303c4c 3px 5px); }
+.cfd-sidebar { display: grid; align-content: start; gap: 12px; }
+.cfd-panel { padding: 16px; }
+.cfd-panel h2 { font-size: 17px; margin: 0 0 10px; }
+.cfd-panel p { font-size: 13px; color: #b2c6d1; line-height: 1.5; margin: 0 0 10px; }
+.cfd-panel #cfd-probe-status { color: #f1d193; }
+.cfd-panel #cfd-probe-status[data-status=valid] { color: #a4eee2; }
+.cfd-panel #cfd-probe-status[data-status=solid] { color: #ffb19f; }
+.cfd-values { display: grid; gap: 8px; margin: 0; }
+.cfd-values div { border-top: 1px solid #2e4352; padding-top: 7px; }
+.cfd-values dt { font-size: 12px; color: #a8becb; }
+.cfd-values dd { margin: 3px 0 0; font: 13px ui-monospace,monospace; color: #f0f5f8; }
+.cfd-source a { display: block; width: fit-content; color: #afece1; font-size: 13px; margin: 6px 0; }
+@media(max-width: 900px) {
+  .cfd-workspace { grid-template-columns: minmax(0,1fr); }
+  .cfd-sidebar { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 540px) {
+  .cfd-sidebar { grid-template-columns: 1fr; }
+  .cfd-viewport { height: 350px; }
+  .cfd-viewport[data-camera=section] { height: 212px; }
+  .cfd-legend { padding: 12px; }
+}

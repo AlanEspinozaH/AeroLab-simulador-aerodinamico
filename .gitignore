@@ -1,2 +1,6 @@
 node_modules/
 dist/
+/data/raw/
+/data/work/
+/.venv-cfd/
+__pycache__/

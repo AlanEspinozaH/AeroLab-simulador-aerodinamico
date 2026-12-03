@@ -8,9 +8,6 @@
 [hidden] { display: none !important; }
 body { margin: 0; }
 a { color: #9aeee3; }
-.ar-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 4vw; border-bottom: 1px solid #344554; }
-.ar-brand { color: #ebf2f5; font-size: 24px; font-weight: 700; text-decoration: none; letter-spacing: -.6px; }
-.ar-brand b { color: #72e4d6; }
 main { max-width: 1240px; margin: auto; padding: clamp(18px, 4vw, 48px); }
 h1 { margin: 0 0 10px; font-size: clamp(27px, 4.4vw, 50px); letter-spacing: -.035em; }
 h2 { margin: 0 0 12px; font-size: 17px; }

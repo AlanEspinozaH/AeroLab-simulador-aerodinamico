@@ -14,6 +14,18 @@ npm run dev
 
 Abrir la dirección que imprime Vite en un navegador con WebGL 2. Para revisar la compilación local, ejecutar `npm run build` y `npm run preview`.
 
+## Modalidades
+
+La barra superior permite recorrer las tres páginas. Con Vite en su puerto habitual, abre `http://localhost:5173/`.
+
+| Modalidad | Ruta | Qué puedes consultar |
+| --- | --- | --- |
+| Túnel didáctico | `/index.html` | Flujo MAC 2.5D, sonda y experimentos B/C. |
+| CFD científico | `/cfd.html` | Automóvil DrivAer Notchback y velocidad media publicada en `run_1`, con corte, órbita y sonda XYZ. |
+| Realidad aumentada | `/ar.html` | Prueba experimental de cámara, tarjeta y selección táctil de un cubo. |
+
+Para demostrar el laboratorio, abre **CFD científico**, gira la **Vista 3D** y cambia a **Corte longitudinal**. Toca el flujo antes del capó y la estela tras el vehículo. Compara la magnitud 3D con la proyección XZ y consulta la leyenda para distinguir sólido y ausencia de datos. El paquete derivado se sirve desde `public/cfd/drivaerml/run_1/`. [Pipeline reproducible](docs/cfd-pipeline.md) · [Validación científica](docs/cfd-validation.md)
+
 ## Ensayo de exposición
 
 1. Abrir la camioneta C en **Túnel 3D**, orbitar y ajustar la opacidad del plano. Usar **Inspección** para acercarse al vehículo y **Centrar** para restaurar la cámara.

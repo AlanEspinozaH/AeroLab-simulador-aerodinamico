@@ -9,7 +9,10 @@ function edgeDistance(position,direction,min,max) {
 }
 
 export class ProbeGlyph {
-  constructor(plane) {
+  constructor(plane,{lengthPerSpeed=LENGTH_PER_SPEED,minLength=0,maxLength=MAX_LENGTH}={}) {
+    this.lengthPerSpeed=lengthPerSpeed;
+    this.minLength=minLength;
+    this.maxLength=maxLength;
     this.group=new Group();
     this.group.name='Sonda aerodinámica';
     this.group.renderOrder=4;
@@ -43,7 +46,7 @@ export class ProbeGlyph {
     const speed=reading.projectedMagnitude;
     // ArrowHelper expects a unit direction. The speed still comes from the provider.
     this.direction.set(horizontal/speed,up/speed,0);
-    const length=Math.min(speed*LENGTH_PER_SPEED,MAX_LENGTH,
+    const length=Math.min(Math.max(speed*this.lengthPerSpeed,this.minLength),this.maxLength,
       edgeDistance(x,this.direction.x,grid.xMin,grid.xMax),
       edgeDistance(vertical,this.direction.y,grid.verticalMin,grid.verticalMax));
     if (length<=0) return;

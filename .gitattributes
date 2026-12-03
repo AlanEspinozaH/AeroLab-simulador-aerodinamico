@@ -1,0 +1,7 @@
+# The CFD manifest hashes the shipped bytes, including attribution and license.
+/public/cfd/**/LICENSE.txt text eol=lf
+/public/cfd/**/ATTRIBUTION.md text eol=lf
+/public/cfd/**/metadata.json text eol=lf
+/public/cfd/**/*.bin binary
+/public/cfd/**/*.glb binary
+/scripts/cfd/ATTRIBUTION.md text eol=lf

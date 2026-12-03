@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroLab UNI · Laboratorio CFD</title>
+  <link rel="stylesheet" href="./src/navigation.css">
+</head>
+<body>
+  <header class="site-header"><a class="site-brand" href="./index.html">AeroLab <b>UNI</b></a>
+    <nav aria-label="Modalidades AeroLab"><a href="./index.html">Túnel didáctico</a><a href="./cfd.html" aria-current="page">CFD científico</a><a href="./ar.html">Realidad aumentada</a></nav>
+  </header>
+  <main class="cfd-main">
+    <div class="cfd-heading">
+      <div><h1>Laboratorio CFD</h1><p id="cfd-case"></p></div>
+      <p id="cfd-reference" class="cfd-reference" hidden></p>
+    </div>
+    <div class="cfd-workspace">
+      <section class="cfd-view" aria-label="Visualización del caso">
+        <div class="cfd-controls" aria-label="Controles de visualización">
+          <div class="cfd-camera" aria-label="Cámara">
+            <button type="button" id="cfd-orbit" aria-pressed="true" disabled>Vista 3D</button>
+            <button type="button" id="cfd-section" aria-pressed="false" disabled>Corte longitudinal</button>
+            <button type="button" id="cfd-reset" disabled>Centrar</button>
+          </div>
+          <label><input id="cfd-vehicle" type="checkbox" checked disabled> Mostrar vehículo</label>
+          <label class="cfd-opacity">Opacidad <input id="cfd-opacity" type="range" min="0" max="100" value="78" disabled> <output id="cfd-opacity-value" for="cfd-opacity">78 %</output></label>
+        </div>
+        <div id="cfd-viewport" class="cfd-viewport">
+          <p id="cfd-loading" role="status">Cargando geometría y campo DrivAerML…</p>
+          <div class="cfd-axes" aria-hidden="true">+Z ↑<br>+X →</div>
+        </div>
+        <div class="cfd-legend" id="cfd-legend" hidden>
+          <div><strong>Magnitud de velocidad media · m/s</strong><div class="cfd-ramp"></div><div id="cfd-ticks" class="cfd-ticks"></div></div>
+          <ul aria-label="Estados de la máscara"><li><i class="cfd-swatch-solid"></i>Sólido verificado</li><li><i class="cfd-swatch-empty"></i>Sin datos</li></ul>
+        </div>
+      </section>
+      <aside class="cfd-sidebar">
+        <section class="cfd-panel" aria-labelledby="cfd-probe-title">
+          <h2 id="cfd-probe-title">Sonda científica</h2>
+          <p class="cfd-instruction">Haz clic o toca el plano. Usa el corte longitudinal para inspeccionar puntos ocultos por el vehículo.</p>
+          <p id="cfd-probe-status" role="status" data-status="idle">Selecciona un punto del campo.</p>
+          <dl class="cfd-values">
+            <div><dt>X, Y, Z · m</dt><dd id="cfd-position">—</dd></div>
+            <div><dt>Columna, fila desde 0</dt><dd id="cfd-cell">—</dd></div>
+            <div><dt>Ux, Uy, Uz · m/s</dt><dd id="cfd-vector">—</dd></div>
+            <div><dt>Magnitud 3D</dt><dd id="cfd-speed">—</dd></div>
+            <div><dt>Magnitud proyectada XZ</dt><dd id="cfd-projected">—</dd></div>
+            <div><dt>Ángulo en XZ desde +X</dt><dd id="cfd-angle">—</dd></div>
+          </dl>
+        </section>
+        <section class="cfd-panel cfd-source" aria-labelledby="cfd-source-title">
+          <h2 id="cfd-source-title">Datos del caso</h2>
+          <p>Velocidad media precalculada. El plano muestra el corte longitudinal publicado.</p>
+          <p id="cfd-grid"></p>
+          <a href="https://arxiv.org/abs/2408.11969">Artículo de DrivAerML</a>
+          <a href="./cfd/drivaerml/run_1/ATTRIBUTION.md">Atribución del caso</a>
+          <a href="./cfd/drivaerml/run_1/LICENSE.txt">Licencia CC BY-SA 4.0</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./src/cfd/main-cfd.js"></script>
+</body>
+</html>
