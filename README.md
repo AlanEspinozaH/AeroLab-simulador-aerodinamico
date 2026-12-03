@@ -27,6 +27,10 @@ Abrir la dirección que imprime Vite en un navegador con WebGL 2. Para revisar l
 
 Marca **Activar sonda** en **Corte longitudinal** o **Túnel 3D** y haz clic o toca el plano. La flecha indica la dirección de la velocidad proyectada. El panel muestra la posición, las componentes `u` y `v` en m/s y el tiempo de la lectura. Puedes pausar y pulsar **Un paso** sin perder el punto. Si la carrocería tapa el plano, usa el corte longitudinal. [Guía de la sonda y demostración](docs/flow-probe-raycasting.md)
 
+## Prueba experimental de realidad aumentada
+
+Con Vite en ejecución, abre `http://localhost:5173/ar.html`. Muestra la [tarjeta objetivo](public/targets/target.png) en otro monitor. Pulsa **Iniciar cámara**, apunta a la tarjeta y toca el cubo para consultar sus coordenadas en el ancla. La cámara requiere HTTPS o localhost. [Compatibilidad y prueba desde Android por USB](docs/mindar-compatibility.md)
+
 ---
 
 ## Documentación de la entrega original (referencia histórica)
