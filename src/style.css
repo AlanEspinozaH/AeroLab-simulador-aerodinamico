@@ -1,3 +1,36 @@
 *{box-sizing:border-box}body{margin:0;background:#0b151f;color:#ebf2f5;font:15px "Segoe UI",Arial,sans-serif}header{height:68px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #344554}header strong{font-size:25px;letter-spacing:-1px}b,small,output{color:#72e4d6}header span,p,footer,dt{color:#a4b9c5}main{max-width:1550px;margin:auto;padding:3vw;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px}.heading{display:flex;align-items:center;justify-content:space-between;margin:8px 0 20px}small{letter-spacing:2px;font-size:11px;font-weight:bold}h1{font-size:clamp(28px,3.5vw,54px);letter-spacing:-2px;margin:7px 0}#status{border:1px solid #356861;border-radius:20px;padding:6px 13px;color:#94e5cf}#viewport{height:clamp(300px,47vw,550px);position:relative;background:#142433;border:1px solid #344957;border-radius:10px;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}.tag{position:absolute;top:15px;left:17px;pointer-events:none;color:#c4d5df;font:12px monospace}.legend{display:flex;align-items:center;gap:22px;padding:20px 0}.legend>div{width:min(52%,330px)}i{height:8px;display:block;border-radius:8px}#ticks{display:flex;justify-content:space-between;font:12px monospace;margin-top:5px}footer,p{font-size:13px;line-height:1.5}aside{background:#142330;border:1px solid #304453;padding:22px;border-radius:10px}h2{font-size:17px;margin:25px 0 16px}h2:first-child{margin-top:0}label{display:block;color:#cfdae2;font-size:13px;margin:14px 0 7px}output{float:right}select,button{background:#203544;color:#eef7fa;border:1px solid #496170;border-radius:5px;padding:9px;font:inherit}select,input{width:100%}input{accent-color:#63d9cc}button{font-size:13px;cursor:pointer}button:first-child{background:#97e9de;color:#12282a}button:disabled{opacity:.45}.buttons{display:flex;gap:6px;flex-wrap:wrap}dl{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:13px}dd{margin:0;font-family:monospace}@media(max-width:850px){main{grid-template-columns:1fr}aside{max-width:none}#viewport{height:52vw;min-height:240px}}
 
-.toggle{display:flex;align-items:center;gap:8px}.toggle input{width:auto} .legend{flex-wrap:wrap}
+[hidden]{display:none!important}
+.toggle{display:flex;align-items:center;gap:8px}
+.toggle input{width:auto;margin:0}
+.legend{flex-wrap:wrap;gap:12px 20px}
+.legend #clipped{color:#f8d887;font-size:12px}
+.heading{gap:12px;flex-wrap:wrap}
+.simulation-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#status{white-space:nowrap;font-size:12px}
+#viewport{height:clamp(370px,47vw,650px);background:#101c2a;box-shadow:0 14px 45px #040a1290}
+.flow-labels{position:absolute;top:15px;left:16px;right:16px;display:flex;justify-content:space-between;pointer-events:none;color:#acc7dc;font:12px monospace}
+.flow-labels span:first-child{color:#82e1d9}
+.flow-labels[data-camera=section] span:first-child::after{content:' →'}
+.flow-labels[data-camera=section] span:last-child::before{content:'→ '}
+.flow-labels[data-camera=orbit] span::before{content:'';display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px}
+.camera-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.math{white-space:nowrap}
+:is(select,button,input):focus-visible{outline:2px solid #9aeee3;outline-offset:3px}
+:is(select,input):disabled{opacity:.5}
+#error{color:#ffac99}
+#compare{width:100%;border-color:#527a86;color:#bdeee6}
+#comparison{width:min(900px,calc(100% - 28px));max-height:calc(100% - 32px);padding:22px;color:inherit;background:#142330;border:1px solid #496170;border-radius:12px}
+#comparison::backdrop{background:#050e18cc}
+.dialog-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dialog-heading h2{font-size:clamp(17px,3vw,24px);margin:0}
+#comparisonProgress{width:100%;accent-color:#72e4d6}
+.snapshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.snapshots figure{margin:0}
+.snapshots figcaption{color:#cfdae2;margin-bottom:8px}
+.snapshots canvas{height:auto;aspect-ratio:2;image-rendering:pixelated;border:1px solid #496170;border-radius:5px}
+.chart-ticks{display:flex;justify-content:space-between;font:12px monospace;margin-top:5px}
+#comparison dd{text-align:right}
+@media(max-width:850px){#viewport{height:clamp(260px,60vw,520px)}}
+@media(max-width:600px){.snapshots{grid-template-columns:1fr}.simulation-actions{gap:7px}}
+@media(max-width:400px){header span{font-size:12px}}
