@@ -1,13 +1,38 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AeroLab UNI · Túnel de viento</title></head><body>
 <header><strong>AeroLab <b>UNI</b></strong><span>Computación Gráfica · PC4</span></header>
-<main><section><div class="heading"><div><small>LABORATORIO DE AERODINÁMICA</small><h1>Túnel de viento</h1></div><span id="status">En marcha</span></div>
-<div id="viewport" aria-label="Túnel tridimensional interactivo"><span class="tag">Entrada de aire →</span></div>
-<div class="legend"><strong id="scale"></strong><div><i id="ramp"></i><div id="ticks"></div></div></div>
-<footer>En perspectiva, arrastra para orbitar; en corte, arrastra con botón derecho para desplazar. El campo corresponde exclusivamente a z = 0.</footer></section>
-<aside><h2>Experimento</h2><label for="kind">Geometría</label><select id="kind"><optgroup label="Banco de prueba"><option value="block">Bloque rectangular</option><option value="empty">Canal vacío</option><option value="circle">Cilindro</option><option value="triangle">Triángulo · punta frontal</option><option value="wedge">Cuña · rampa ascendente</option><option value="airfoil">Perfil NACA 0012</option></optgroup><optgroup label="Camioneta de carga"><option value="A">A · Barandas sin carga</option><option value="B">B · Carga alta</option><option value="C">C · Carga alta y deflector</option></optgroup><optgroup label="Automóviles"><option value="sports">Deportivo conceptual</option></optgroup></select>
+<main><section><div class="heading"><h1>Túnel de viento</h1><div class="simulation-actions"><span id="status">En marcha</span><div class="buttons"><button id="pause" type="button">Pausar</button><button id="reset" type="button">Reiniciar</button><button id="step" type="button">Un paso</button></div></div></div>
+<div id="viewport" aria-label="Túnel de viento interactivo">
+  <div class="flow-labels" id="flowLabels"><span>Entrada</span><span>Salida</span></div>
+</div>
+<div class="legend" id="legend"><strong id="scale"></strong><div><i id="ramp"></i><div id="ticks"></div></div><span id="clipped" hidden></span></div>
+<footer><span id="cameraHelp"></span> El campo y las estelas se calculan en el corte longitudinal <span class="math">z = 0</span>.</footer>
+<p id="error" role="alert" hidden>El campo dejó de ser válido. Reinicia el ensayo para continuar.</p></section>
+<aside><h2>Experimento</h2><label for="kind">Geometría</label><select id="kind"><optgroup label="Fundamentos aerodinámicos"><option value="empty">Canal vacío</option><option value="circle">Cilindro</option><option value="block">Bloque rectangular</option><option value="triangle">Triángulo · punta frontal</option><option value="wedge">Cuña · rampa ascendente</option><option value="airfoil">Perfil NACA 0012</option></optgroup><optgroup label="Aerodinámica automotriz"><option value="sports">Deportivo conceptual</option></optgroup><optgroup label="Transporte de mercancías"><option value="A">A · Barandas sin carga</option><option value="B">B · Carga alta</option><option value="C" selected>C · Carga alta y deflector</option></optgroup></select>
 <label for="speed">Velocidad de entrada <output id="wind"></output></label><input id="speed" type="range" min="2" max="8" step="1" value="4"><p>Cambiar la geometría o la entrada reinicia el ensayo.</p>
-<h2>Visualización</h2><label for="mode">Campo</label><select id="mode"><option value="1">Magnitud de velocidad</option><option value="0">Trazador de humo</option><option value="2">Máscara del corte</option></select>
-<label for="camera">Cámara</label><select id="camera"><option value="section">Corte longitudinal</option><option value="orbit">Perspectiva 3D</option></select>
-<label class="toggle"><input id="showField" type="checkbox" checked> Mostrar plano del campo</label><h2>Adquisición</h2><dl><dt>Malla</dt><dd>160 × 80</dd><dt>Tiempo físico</dt><dd id="time">0.000 s</dd><dt>Render / física</dt><dd id="rates">—</dd></dl>
-<div class="buttons"><button id="pause">Pausar</button><button id="reset">Reiniciar</button><button id="step">Un paso</button></div>
-</aside></main><script type="module" src="./src/main.js"></script></body></html>
+<button id="compare" type="button">Comparar B y C</button>
+<h2>Visualización</h2>
+<label for="camera">Vista</label><div class="camera-controls"><select id="camera"><option value="section">Corte longitudinal</option><option value="orbit" selected>Túnel 3D</option><option value="inspect">Inspección</option></select><button id="resetCamera" type="button">Centrar</button></div>
+<label for="mode">Campo</label><select id="mode"><option value="1">Magnitud de velocidad</option><option value="0">Trazador de humo</option><option value="2">Máscara del corte</option></select>
+<label class="toggle"><input id="showField" type="checkbox" checked> Mostrar plano del campo</label>
+<label for="opacity">Opacidad del plano <output id="opacityValue" for="opacity"></output></label><input id="opacity" type="range" min="0" max="100" value="38">
+<label class="toggle"><input id="showTrails" type="checkbox" checked> Mostrar trazadores con estela</label>
+<label for="density">Cantidad de trazadores <output id="densityValue" for="density"></output></label><input id="density" type="range" min="60" max="480" step="30" value="240">
+<h2>Adquisición</h2><dl><dt>Malla</dt><dd>160 × 80</dd><dt>Tiempo físico</dt><dd id="time">0.000 s</dd><dt>Render / física</dt><dd id="rates">—</dd><dt>Tiempo físico / real</dt><dd id="ratio">—</dd></dl>
+</aside></main>
+<dialog id="comparison" aria-labelledby="comparisonTitle">
+  <div class="dialog-heading"><h2 id="comparisonTitle">Carga alta con y sin deflector</h2><button id="closeComparison" type="button" autofocus>Cancelar</button></div>
+  <p id="comparisonParams"></p>
+  <p id="comparisonStatus" role="status"></p>
+  <progress id="comparisonProgress" aria-label="Progreso de la comparación" max="1" value="0"></progress>
+  <div id="comparisonResults" hidden>
+    <div class="snapshots">
+      <figure><figcaption>B · Sin deflector</figcaption><canvas id="snapshotB" role="img" aria-label="Mapa de velocidad de la camioneta B"></canvas></figure>
+      <figure><figcaption>C · Deflector recto</figcaption><canvas id="snapshotC" role="img" aria-label="Mapa de velocidad de la camioneta C"></canvas></figure>
+    </div>
+    <div class="legend"><strong>Velocidad · m/s</strong><div><i id="comparisonRamp"></i><div class="chart-ticks"><span>0</span><span>8</span><span>≥16</span></div></div></div>
+    <p id="comparisonClipped" hidden></p>
+    <dl><dt>Diferencia vectorial RMS en el dominio</dt><dd id="difference"></dd><dt>Diferencia vectorial RMS cerca del deflector</dt><dd id="localDifference"></dd><dt>Celdas fluidas comunes en el dominio</dt><dd id="commonCells"></dd><dt>Divergencia RMS · B / C</dt><dd id="divergence"></dd></dl>
+    <p>La diferencia vectorial usa las celdas fluidas comunes. La región del deflector abarca x = 4,5–6,3 m e y = 2,15–3,45 m. La divergencia RMS mide el error numérico de continuidad en cada caso.</p>
+  </div>
+</dialog>
+<script type="module" src="./src/main.js"></script></body></html>

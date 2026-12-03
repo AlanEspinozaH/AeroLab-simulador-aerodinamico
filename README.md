@@ -1,8 +1,8 @@
-# AeroLab UNI — revisión experimental de fuentes
+# AeroLab UNI — túnel de viento 2.5D
 
-Esta copia amplía el ZIP original con cuatro geometrías: triángulo, cuña, NACA 0012 (cuerda ilustrativa de 5 m) y deportivo conceptual. Conserva los casos A/B/C y el motor físico original. La vista de corte es ortográfica; la orbital usa perspectiva, un plano semitransparente y un control de visibilidad. El deportivo usa una extrusión del perfil físico y ruedas/ventanas decorativas fuera de z=0. No representa un vehículo comercial exacto.
+AeroLab calcula el flujo en un corte longitudinal de 16 × 8 m con una malla de 160 × 80 celdas. Three.js representa el túnel y los vehículos en perspectiva. Las dimensiones son referenciales y las barandas, ruedas y cristales laterales quedan fuera del corte físico. El modelo permite explorar el campo de velocidades y sus trayectorias. La estimación de arrastre, consumo y flujo transversal queda fuera de su alcance.
 
-## Ejecutar esta revisión (no contiene dist)
+## Ejecutar
 
 Requiere Node.js 22.12+ de la serie 22, o Node 24, y acceso al registro npm para instalar dependencias.
 
@@ -12,11 +12,16 @@ npm test
 npm run dev
 ```
 
-Después de verificar en el navegador, generar la compilación con `npm run build`. Desde la raíz del proyecto, ejecutar `python -m http.server 8000 --directory dist` (Ubuntu: `python3`) o `npm run preview`.
+Abrir la dirección que imprime Vite en un navegador con WebGL 2. Para revisar la compilación local, ejecutar `npm run build` y `npm run preview`.
 
-## Estado de revisión
+## Ensayo de exposición
 
-Pruebas numéricas ejecutadas con Node 22.16.0: las seis originales y las cuatro nuevas pasan. Se comprobó sintaxis JS de `view.js` y `main.js`. No se pudo instalar Vite/Three.js desde la caché local ni abrir localhost en Chromium por restricciones del entorno; por ello esta copia no contiene una compilación nueva y sus cambios gráficos necesitan una prueba real en el equipo del grupo. Las mediciones y comprobaciones de navegador de `docs/validacion.md` pertenecen a la entrega original, no a esta revisión. Ver `docs/revision.md`.
+1. Abrir la camioneta C en **Túnel 3D**, orbitar y ajustar la opacidad del plano. Usar **Inspección** para acercarse al vehículo y **Centrar** para restaurar la cámara.
+2. Pasar a **Corte longitudinal** y alternar magnitud de velocidad, humo y máscara. La escala fija se satura en 16 m/s. Las estelas muestran posiciones anteriores de trazadores integrados con RK2 sobre el campo cambiante.
+3. Elegir **Canal vacío** para observar flujo uniforme. Pausar, reiniciar y avanzar un paso para distinguir el reloj físico de los FPS y de la frecuencia de actualización.
+4. Elegir la velocidad de entrada y pulsar **Comparar B y C**. Se generan dos mapas a 0,600 s físicos con la misma escala. La diferencia RMS compara el campo vectorial. La divergencia RMS mide el residual numérico de continuidad.
+
+[Diseño técnico](docs/diseno.md) · [Pruebas y mediciones de la sesión](docs/revision.md) · [Validación histórica](docs/validacion.md)
 
 ---
 
