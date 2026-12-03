@@ -31,6 +31,25 @@
 .snapshots canvas{height:auto;aspect-ratio:2;image-rendering:pixelated;border:1px solid #496170;border-radius:5px}
 .chart-ticks{display:flex;justify-content:space-between;font:12px monospace;margin-top:5px}
 #comparison dd{text-align:right}
-@media(max-width:850px){#viewport{height:clamp(260px,60vw,520px)}}
+.probe-controls{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.probe-controls .toggle{background:#142330;border:1px solid #496170;border-radius:5px;margin:0;padding:8px 10px;cursor:pointer}
+#viewport .probe-aim{cursor:crosshair}
+main{grid-template-areas:'workspace controls' 'workspace acquisition';grid-template-rows:auto 1fr;row-gap:12px}
+main:has(#enableProbe:checked){grid-template-areas:'workspace acquisition' 'workspace controls'}
+.tunnel-workspace{grid-area:workspace}
+main>aside{grid-area:controls;align-self:start}
+.acquisition{grid-area:acquisition;display:grid;align-self:start;gap:12px}
+.acquisition>section{min-width:0;padding:14px;background:#142330;border:1px solid #304453;border-radius:8px}
+.acquisition h2,.acquisition dl{margin:0}
+.acquisition h2{margin-bottom:12px}
+#probePanel [role=status]{margin:0 0 12px;color:#f8d887}
+#probePanel[data-status=solid] [role=status]{color:#ffac99}
+.probe-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.probe-values dd{margin-top:3px;overflow-wrap:anywhere}
+@media(max-width:850px){
+  main{grid-template-areas:'workspace' 'controls' 'acquisition';grid-template-rows:auto}
+  main:has(#enableProbe:checked){grid-template-areas:'workspace' 'acquisition' 'controls'}
+  #viewport{height:clamp(260px,60vw,520px)}
+}
 @media(max-width:600px){.snapshots{grid-template-columns:1fr}.simulation-actions{gap:7px}}
 @media(max-width:400px){header span{font-size:12px}}

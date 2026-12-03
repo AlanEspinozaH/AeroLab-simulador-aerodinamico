@@ -4,6 +4,9 @@ import {Particles} from './particles.js';
 import {View} from './view.js';
 import {FLUID_COLOR,SMOKE_COLORS,SOLID_COLOR,SPEED_COLORS,SPEED_MAX} from './field.js';
 import {COMPARISON_TIME,drawSnapshot,TruckComparison} from './experiment.js';
+import {LiveFieldProvider} from './probe/live-field-provider.js';
+import {ProbeController} from './probe/probe-controller.js';
+import {ProbeGlyph,ProbePanel} from './probe/probe-view.js';
 const el=id=>document.getElementById(id);
 let view;
 try {view=new View(el('viewport'));}
@@ -15,6 +18,13 @@ let activeComparison;
 const INTERVAL=1/30;
 let tunnel, paused=false, debt=0, frames=0, steps=0, advanced=0;
 let last=performance.now(), report=last, clipped=0;
+const live=new LiveFieldProvider(()=>tunnel);
+const probe=new ProbeController({
+  view,provider:live,glyph:new ProbeGlyph(view.plane),panel:new ProbePanel(el('probePanel')),
+  toggle:el('enableProbe'),clearButton:el('clearProbe'),
+  getGeometry:()=>el('kind').selectedOptions[0].textContent,
+  getBlocker:()=>comparison.open ? 'comparison' : el('error').hidden ? null : 'solver-error',
+});
 function reset(){
   tunnel=new Tunnel(el('kind').value,Number(el('speed').value));
   el('wind').textContent=tunnel.speed+' m/s';
@@ -24,6 +34,7 @@ function reset(){
   el('rates').textContent=el('ratio').textContent='—';
   el('error').hidden=true;
   pause(paused);
+  probe.clear();
   refresh();
 }
 function refresh(){
@@ -31,6 +42,7 @@ function refresh(){
   if(markers.object.visible) markers.updateGeometry();
   el('time').textContent=tunnel.time.toFixed(3)+' s';
   showClipping();
+  probe.refresh();
 }
 function tick(){
   try {
@@ -43,6 +55,7 @@ function tick(){
     el('error').hidden=false;
     el('step').disabled=true;
     el('pause').disabled=true;
+    probe.clear();
     console.error(error);
     return false;
   }
@@ -86,6 +99,7 @@ function visualization(){
   el('ramp').style.background='linear-gradient(90deg,'+colors[n].join(',')+')';
   el('ticks').replaceChildren(...labels[n].slice(1).map(s=>{const span=document.createElement('span');span.textContent=s;return span;}));
   showClipping();
+  probe.sync();
 }
 el('kind').onchange=el('speed').onchange=el('reset').onclick=reset;
 el('speed').oninput=()=>{el('wind').textContent=el('speed').value+' m/s';};
@@ -115,6 +129,7 @@ function startComparison(){
   el('closeComparison').textContent='Cancelar';
   debt=0;
   comparison.showModal();
+  probe.sync();
   function batch(){
     if(activeComparison!==run || !comparison.open) return;
     try {
@@ -147,7 +162,10 @@ function startComparison(){
 el('compare').onclick=startComparison;
 el('closeComparison').onclick=()=>comparison.close();
 comparison.addEventListener('close',()=>{
-  if(!comparison.open) activeComparison=null;
+  if(!comparison.open) {
+    activeComparison=null;
+    probe.sync();
+  }
 });
 document.addEventListener('visibilitychange',()=>{last=performance.now();debt=0;});
 reset();
