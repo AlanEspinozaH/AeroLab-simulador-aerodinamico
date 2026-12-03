@@ -1,12 +1,36 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AeroLab UNI · Túnel de viento</title></head><body>
 <header><strong>AeroLab <b>UNI</b></strong><span>Computación Gráfica · PC4</span></header>
-<main><section><div class="heading"><h1>Túnel de viento</h1><div class="simulation-actions"><span id="status">En marcha</span><div class="buttons"><button id="pause" type="button">Pausar</button><button id="reset" type="button">Reiniciar</button><button id="step" type="button">Un paso</button></div></div></div>
+<main><section class="tunnel-workspace"><div class="heading"><h1>Túnel de viento</h1><div class="simulation-actions"><span id="status">En marcha</span><div class="buttons"><button id="pause" type="button">Pausar</button><button id="reset" type="button">Reiniciar</button><button id="step" type="button">Un paso</button></div></div></div>
+<div class="probe-controls">
+  <label class="toggle"><input id="enableProbe" type="checkbox" aria-controls="probePanel"> Activar sonda</label>
+  <button id="clearProbe" type="button" hidden disabled>Limpiar selección</button>
+</div>
 <div id="viewport" aria-label="Túnel de viento interactivo">
   <div class="flow-labels" id="flowLabels"><span>Entrada</span><span>Salida</span></div>
 </div>
 <div class="legend" id="legend"><strong id="scale"></strong><div><i id="ramp"></i><div id="ticks"></div></div><span id="clipped" hidden></span></div>
 <footer><span id="cameraHelp"></span> El campo y las estelas se calculan en el corte longitudinal <span class="math">z = 0</span>.</footer>
 <p id="error" role="alert" hidden>El campo dejó de ser válido. Reinicia el ensayo para continuar.</p></section>
+<div class="acquisition">
+  <section id="probePanel" aria-labelledby="probeTitle" hidden>
+    <h2 id="probeTitle">Sonda aerodinámica</h2>
+    <p data-probe="status" role="status"></p>
+    <dl class="probe-values">
+      <div><dt>Fuente</dt><dd data-probe="source"></dd></div>
+      <div><dt>Geometría</dt><dd data-probe="geometry"></dd></div>
+      <div><dt>Posición X, Y</dt><dd data-probe="position"></dd></div>
+      <div><dt>Columna, fila desde 0</dt><dd data-probe="cell"></dd></div>
+      <div><dt>Velocidad u, v</dt><dd data-probe="velocity"></dd></div>
+      <div><dt>Magnitud</dt><dd data-probe="magnitude"></dd></div>
+      <div><dt>Dirección desde +X</dt><dd data-probe="angle"></dd></div>
+      <div><dt>Tiempo de la lectura</dt><dd data-probe="time"></dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="acquisitionTitle">
+    <h2 id="acquisitionTitle">Adquisición</h2>
+    <dl><dt>Malla</dt><dd>160 × 80</dd><dt>Tiempo físico</dt><dd id="time">0.000 s</dd><dt>Render / física</dt><dd id="rates">—</dd><dt>Tiempo físico / real</dt><dd id="ratio">—</dd></dl>
+  </section>
+</div>
 <aside><h2>Experimento</h2><label for="kind">Geometría</label><select id="kind"><optgroup label="Fundamentos aerodinámicos"><option value="empty">Canal vacío</option><option value="circle">Cilindro</option><option value="block">Bloque rectangular</option><option value="triangle">Triángulo · punta frontal</option><option value="wedge">Cuña · rampa ascendente</option><option value="airfoil">Perfil NACA 0012</option></optgroup><optgroup label="Aerodinámica automotriz"><option value="sports">Deportivo conceptual</option></optgroup><optgroup label="Transporte de mercancías"><option value="A">A · Barandas sin carga</option><option value="B">B · Carga alta</option><option value="C" selected>C · Carga alta y deflector</option></optgroup></select>
 <label for="speed">Velocidad de entrada <output id="wind"></output></label><input id="speed" type="range" min="2" max="8" step="1" value="4"><p>Cambiar la geometría o la entrada reinicia el ensayo.</p>
 <button id="compare" type="button">Comparar B y C</button>
@@ -17,7 +41,6 @@
 <label for="opacity">Opacidad del plano <output id="opacityValue" for="opacity"></output></label><input id="opacity" type="range" min="0" max="100" value="38">
 <label class="toggle"><input id="showTrails" type="checkbox" checked> Mostrar trazadores con estela</label>
 <label for="density">Cantidad de trazadores <output id="densityValue" for="density"></output></label><input id="density" type="range" min="60" max="480" step="30" value="240">
-<h2>Adquisición</h2><dl><dt>Malla</dt><dd>160 × 80</dd><dt>Tiempo físico</dt><dd id="time">0.000 s</dd><dt>Render / física</dt><dd id="rates">—</dd><dt>Tiempo físico / real</dt><dd id="ratio">—</dd></dl>
 </aside></main>
 <dialog id="comparison" aria-labelledby="comparisonTitle">
   <div class="dialog-heading"><h2 id="comparisonTitle">Carga alta con y sin deflector</h2><button id="closeComparison" type="button" autofocus>Cancelar</button></div>

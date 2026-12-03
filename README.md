@@ -23,6 +23,10 @@ Abrir la dirección que imprime Vite en un navegador con WebGL 2. Para revisar l
 
 [Diseño técnico](docs/diseno.md) · [Pruebas y mediciones de la sesión](docs/revision.md) · [Validación histórica](docs/validacion.md)
 
+## Sonda aerodinámica
+
+Marca **Activar sonda** en **Corte longitudinal** o **Túnel 3D** y haz clic o toca el plano. La flecha indica la dirección de la velocidad proyectada. El panel muestra la posición, las componentes `u` y `v` en m/s y el tiempo de la lectura. Puedes pausar y pulsar **Un paso** sin perder el punto. Si la carrocería tapa el plano, usa el corte longitudinal. [Guía de la sonda y demostración](docs/flow-probe-raycasting.md)
+
 ---
 
 ## Documentación de la entrega original (referencia histórica)
